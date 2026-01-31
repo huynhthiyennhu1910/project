@@ -1,0 +1,320 @@
+/* Admin-finance.css - Complete Styles */
+
+/* Font Family Setup */
+body {
+  font-family: "Plus Jakarta Sans", sans-serif;
+}
+
+.font-sans {
+  font-family: "Plus Jakarta Sans", sans-serif !important;
+}
+
+.font-serif {
+  font-family: "Playfair Display", serif !important;
+}
+
+/* Tailwind Custom Utilities */
+@layer utilities {
+  /* Colors */
+  .bg-brand { background-color: #D97706 !important; }
+  .bg-brandDark { background-color: #92400E !important; }
+  .bg-accent { background-color: #059669 !important; }
+  .bg-dark { background-color: #3F2212 !important; }
+  .bg-cream { background-color: #FDFBF7 !important; }
+  
+  .text-brand { color: #D97706 !important; }
+  .text-brandDark { color: #92400E !important; }
+  .text-accent { color: #059669 !important; }
+  .text-dark { color: #3F2212 !important; }
+  
+  .border-brand { border-color: #D97706 !important; }
+  .border-brandDark { border-color: #92400E !important; }
+  
+  /* Hover States */
+  .hover\:bg-brand:hover { background-color: #D97706 !important; }
+  .hover\:bg-brandDark:hover { background-color: #92400E !important; }
+  .hover\:text-brand:hover { color: #D97706 !important; }
+  
+  /* Focus States */
+  .focus\:border-brand:focus { border-color: #D97706 !important; }
+  
+  /* Gradients */
+  .bg-gradient-to-tr { background-image: linear-gradient(to top right, var(--tw-gradient-stops)) !important; }
+  .bg-gradient-to-r { background-image: linear-gradient(to right, var(--tw-gradient-stops)) !important; }
+  .bg-gradient-to-br { background-image: linear-gradient(to bottom right, var(--tw-gradient-stops)) !important; }
+  
+  .from-brand { 
+    --tw-gradient-from: #D97706; 
+    --tw-gradient-to: rgba(217, 119, 6, 0);
+    --tw-gradient-stops: var(--tw-gradient-from), var(--tw-gradient-to) !important; 
+  }
+  .to-brandDark { --tw-gradient-to: #92400E !important; }
+  
+  /* Brand opacity variants */
+  .from-brand\/10 { 
+    --tw-gradient-from: rgba(217, 119, 6, 0.1); 
+    --tw-gradient-to: rgba(217, 119, 6, 0);
+    --tw-gradient-stops: var(--tw-gradient-from), var(--tw-gradient-to) !important; 
+  }
+  .to-brand\/5 { --tw-gradient-to: rgba(217, 119, 6, 0.05) !important; }
+  
+  .hover\:bg-brand\/10:hover { background-color: rgba(217, 119, 6, 0.1) !important; }
+}
+
+/* Scrollbar Styles */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #f1f1f1;
+  border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #D97706;
+  border-radius: 10px;
+}
+
+/* Card Component */
+.card {
+  background: white;
+  border-radius: 1rem;
+  padding: 1.5rem;
+  box-shadow: 0 20px 40px -15px rgba(0, 0, 0, 0.05);
+}
+
+/* Badge Component */
+.badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.25rem 0.75rem;
+  border-radius: 9999px;
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+
+/* Hover Effects - Tương tự Admin-orders */
+
+/* Card hover effects */
+.card {
+  transition: all 0.3s ease;
+}
+
+.card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 25px 50px -15px rgba(0, 0, 0, 0.1);
+}
+
+/* Table row hover effects */
+tbody tr {
+  transition: all 0.2s ease;
+}
+
+tbody tr:hover {
+  background-color: #FDFBF7 !important;
+  transform: translateX(4px);
+}
+
+/* Button hover effects */
+button:not(.btn-cancel) {
+  transition: all 0.2s ease;
+}
+
+button:not(.btn-cancel):hover {
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(217, 119, 6, 0.3);
+}
+
+/* Input and select hover effects */
+input[type="text"],
+input[type="date"],
+select {
+  transition: all 0.2s ease;
+}
+
+input[type="text"]:hover,
+input[type="date"]:hover,
+select:hover {
+  border-color: #D97706;
+  transform: translateY(-1px);
+  box-shadow: 0 2px 8px rgba(217, 119, 6, 0.1);
+}
+
+/* Action buttons hover effects */
+button[title] {
+  transition: all 0.2s ease;
+}
+
+button[title]:hover {
+  transform: scale(1.1);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+/* Stats cards hover effects */
+.card.hover\:shadow-xl:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 30px 60px -15px rgba(0, 0, 0, 0.15);
+}
+
+/* Badge hover effects */
+.badge {
+  transition: all 0.2s ease;
+}
+
+.badge:hover {
+  transform: scale(1.05);
+}
+
+/* Pagination buttons hover effects */
+button[onclick*="changePage"] {
+  transition: all 0.2s ease;
+}
+
+button[onclick*="changePage"]:hover:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(217, 119, 6, 0.2);
+}
+
+/* Modal close button hover effects */
+button[onclick*="hide"]:not(.btn-cancel) {
+  transition: all 0.2s ease;
+}
+
+button[onclick*="hide"]:not(.btn-cancel):hover {
+  background-color: #F3F4F6;
+}
+
+/* Transaction items hover effects */
+#transactionsList > div {
+  transition: all 0.2s ease;
+}
+
+#transactionsList > div:hover {
+  transform: translateX(4px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+}
+
+/* Filter buttons hover effects */
+button[onclick*="Filter"],
+button[onclick*="reset"] {
+  transition: all 0.2s ease;
+}
+
+button[onclick*="Filter"]:hover,
+button[onclick*="reset"]:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+/* Export and action buttons hover effects */
+button[onclick*="export"],
+button[onclick*="processBatch"] {
+  transition: all 0.2s ease;
+}
+
+button[onclick*="export"]:hover,
+button[onclick*="processBatch"]:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(217, 119, 6, 0.4);
+}
+
+/* Date range filter hover */
+select#dateRangeFilter {
+  transition: all 0.2s ease;
+}
+
+select#dateRangeFilter:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 2px 8px rgba(217, 119, 6, 0.15);
+}
+
+/* Cancel button - No hover effects */
+.btn-cancel {
+  transition: none !important;
+}
+
+.btn-cancel:hover {
+  background-color: #F3F4F6 !important;
+  color: #4B5563 !important;
+  transform: none !important;
+  box-shadow: none !important;
+}
+
+/* Tooltip Styles */
+.tooltip-container {
+  display: inline-flex;
+  align-items: center;
+  position: relative;
+  flex-shrink: 0;
+  margin-left: 4px;
+}
+
+.tooltip-container .fa-circle-info {
+  transition: all 0.2s ease;
+  color: #9CA3AF;
+  display: inline-block;
+  width: 14px;
+  height: 14px;
+  line-height: 14px;
+  text-align: center;
+}
+
+.tooltip-container:hover .fa-circle-info {
+  color: #D97706 !important;
+  transform: scale(1.15);
+}
+
+.tooltip-text {
+  position: absolute;
+  bottom: calc(100% + 10px);
+  left: 50%;
+  transform: translateX(-50%) translateY(5px);
+  background: linear-gradient(135deg, #3F2212 0%, #2D1810 100%);
+  color: #FDFBF7;
+  padding: 10px 14px;
+  border-radius: 10px;
+  font-size: 0.8125rem;
+  font-weight: 400;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  z-index: 1000;
+  max-width: 300px;
+  min-width: 200px;
+  white-space: normal;
+  text-align: left;
+  line-height: 1.5;
+  box-shadow: 0 8px 24px rgba(63, 34, 18, 0.25), 0 2px 8px rgba(0, 0, 0, 0.1);
+  margin-bottom: 0;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(8px);
+}
+
+.tooltip-text::before {
+  content: '';
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  transform: translateX(-50%);
+  border: 8px solid transparent;
+  border-top-color: #3F2212;
+  filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.1));
+}
+
+.tooltip-text::after {
+  content: '';
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  transform: translateX(-50%) translateY(-1px);
+  border: 7px solid transparent;
+  border-top-color: #2D1810;
+}
+
+.tooltip-container:hover .tooltip-text {
+  opacity: 1;
+  visibility: visible;
+  transform: translateX(-50%) translateY(0);
+}

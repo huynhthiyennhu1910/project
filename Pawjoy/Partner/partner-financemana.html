@@ -1,0 +1,963 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Quản lý tài chính - PawJoy Partner</title>
+  <link rel="icon" type="image/png" href="../../assets/images/logo/logo_color.png" />
+  <link rel="apple-touch-icon" href="../../assets/images/logo/logo_color.png" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Font Awesome -->
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet" />
+
+  <!-- Google Fonts -->
+  <link
+    href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+            serif: ['"Playfair Display"', 'serif'],
+          },
+          colors: {
+            brand: "#D97706",
+            brandDark: "#92400E",
+            cream: "#FDFBF7",
+            dark: "#3F2212",
+          }
+        }
+      }
+    }
+  </script>
+  <!-- Link partner-financemana.css-->
+  <link rel="stylesheet" href="styles/partner-financemana.css">
+</head>
+
+<body class="font-sans bg-cream text-dark">
+  <!-- SIDEBAR OVERLAY (MOBILE) -->
+  <div id="sidebarOverlay"
+    onclick="toggleSidebar()"
+    class="fixed inset-0 bg-black/50 z-30 hidden lg:hidden"></div>
+
+  <!-- SIDEBAR -->
+  <aside id="sidebar"
+    class="fixed left-0 top-0 h-screen bg-white shadow-lg w-64 z-40
+         transform -translate-x-full lg:translate-x-0
+         transition-transform duration-300">
+
+    <div class="flex flex-col h-full">
+
+      <!-- Logo -->
+      <div class="h-20 flex items-center px-6 border-b">
+        <a href="partner-dashboard.html" class="flex items-center gap-3 group">
+          <img 
+            src="./assets/images/logo/logo_color.png" 
+            alt="PawJoy Logo" 
+            class="h-16 md:auto w-auto object-contain transition-all duration-300 group-hover:scale-110 group-hover:rotate-2"
+            onerror="this.src='../../assets/images/logo/logo_color.png'"
+          />
+        </a>
+      </div>
+
+      <!-- Menu -->
+      <nav class="flex-1 py-6 px-4 space-y-1">
+
+        <!-- Tổng quan - dashboard-->
+        <a href="partner-dashboard.html"
+          class="flex items-center gap-3 px-4 py-3 rounded-xl text-gray-600 hover:bg-gray-50 hover:text-brand transition-all duration-200 hover:translate-x-1 group">
+          <i class="fas fa-chart-pie transition-transform duration-200 group-hover:scale-110"></i>
+          <span>Tổng quan</span>
+        </a>
+
+        <!-- Quản lý cửa hàng -->
+        <a href="partner-shopmana.html"
+          class="flex items-center gap-3 px-4 py-3 rounded-xl text-gray-600 hover:bg-gray-50 hover:text-brand transition-all duration-200 hover:translate-x-1 group">
+          <i class="fas fa-store transition-transform duration-200 group-hover:scale-110"></i>
+          <span>Quản lý cửa hàng</span>
+        </a>
+
+        <!-- Quản lý dịch vụ -->
+        <a href="partner-servicemana.html"
+          class="flex items-center gap-3 px-4 py-3 rounded-xl text-gray-600 hover:bg-gray-50 hover:text-brand transition-all duration-200 hover:translate-x-1 group">
+          <i class="fas fa-concierge-bell transition-transform duration-200 group-hover:scale-110"></i>
+          <span>Quản lý dịch vụ</span>
+        </a>
+
+        <!-- Quản lý lịch đặt -->
+        <a href="partner-ordersmana.html"
+          class="flex items-center gap-3 px-4 py-3 rounded-xl text-gray-600 hover:bg-gray-50 hover:text-brand transition-all duration-200 hover:translate-x-1 group">
+          <i class="fas fa-calendar-alt transition-transform duration-200 group-hover:scale-110"></i>
+          <span>Quản lý lịch đặt</span>
+        </a>
+
+        <!-- Quản lý tài chính -->
+        <a href="partner-financemana.html"
+          class="flex items-center gap-3 px-4 py-3 rounded-xl bg-gradient-to-r from-brand/10 to-brand/5 text-brand font-semibold transition-all duration-200 hover:shadow-md group">
+          <i class="fas fa-wallet transition-transform duration-200 group-hover:scale-110 group-hover:rotate-12"></i>
+          <span>Quản lý tài chính</span>
+        </a>
+
+        <!-- Khuyến mãi -->
+        <a href="partner-vouchers.html"
+          class="flex items-center gap-3 px-4 py-3 rounded-xl text-gray-600 hover:bg-gray-50 hover:text-brand transition-all duration-200 hover:translate-x-1 group">
+          <i class="fas fa-tags transition-transform duration-200 group-hover:scale-110"></i>
+          <span>Khuyến mãi</span>
+        </a>
+
+        <!-- Giờ hoạt động-->
+        <a href="partner-time.html"
+          class="flex items-center gap-3 px-4 py-3 rounded-xl text-gray-600 hover:bg-gray-50 hover:text-brand transition-all duration-200 hover:translate-x-1 group">
+          <i class="fas fa-clock transition-transform duration-200 group-hover:scale-110"></i>
+          <span>Giờ hoạt động</span>
+        </a>
+
+        <!-- Hỗ trợ-->
+        <a href="partner-support.html"
+          class="flex items-center gap-3 px-4 py-3 rounded-xl text-gray-600 hover:bg-gray-50 hover:text-brand transition-all duration-200 hover:translate-x-1 group">
+          <i class="fas fa-headset transition-transform duration-200 group-hover:scale-110"></i>
+          <span>Hỗ trợ</span>
+        </a>
+        
+        <!-- Cài đặt-->
+        <a href="partner-settings.html"
+          class="flex items-center gap-3 px-4 py-3 rounded-xl text-gray-600 hover:bg-gray-50 hover:text-brand transition-all duration-200 hover:translate-x-1 group">
+          <i class="fas fa-cog transition-transform duration-200 group-hover:rotate-90"></i>
+          <span>Cài đặt</span>
+        </a>
+
+      </nav>
+
+      <!-- Logout -->
+      <div class="border-t p-4">
+        <a href="#"
+          class="flex items-center gap-3 px-4 py-3 rounded-xl text-red-600 hover:bg-red-50 font-semibold transition-all duration-200 hover:translate-x-1 group">
+          <i class="fas fa-sign-out-alt transition-transform duration-200 group-hover:scale-110"></i>
+          <span>Đăng xuất</span>
+        </a>
+      </div>
+
+      <!-- User -->
+      <div class="border-t border-gray-100 p-4">
+        <div class="flex items-center gap-3">
+          <div
+            class="w-10 h-10 rounded-full bg-gradient-to-tr from-brand to-brandDark text-white flex items-center justify-center font-bold cursor-pointer transition-all duration-200 hover:scale-110 hover:shadow-lg">
+            A</div>
+          <div class="flex-1">
+            <p class="font-semibold text-sm">Trần Thị Minh Anh</p>
+            <p class="text-xs text-gray-500">anhtran.31231023215@...</p>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </aside>
+
+  <!-- MAIN CONTENT -->
+  <div class="ml-0 lg:ml-64">
+    <header class="sticky top-0 z-30 bg-white/80 backdrop-blur-md border-b border-gray-100 shadow-sm">
+      <div class="h-20 px-6 flex items-center justify-between">
+
+        <!-- NÚT MỞ SIDEBAR (MOBILE) -->
+        <button onclick="toggleSidebar()"
+          class="lg:hidden w-10 h-10 rounded-xl hover:bg-gray-100 flex items-center justify-center transition-all duration-200 hover:scale-110 active:scale-95">
+          <i class="fas fa-bars text-xl transition-transform duration-200 hover:rotate-90"></i>
+        </button>
+
+        <div>
+          <h2 class="text-xl font-bold text-dark">QUẢN LÝ TÀI CHÍNH</h2>
+        </div>
+        <div class="flex items-center gap-4">
+          <div class="relative">
+            <button id="notificationBtn" onclick="toggleNotificationDropdown()" class="relative w-10 h-10 flex items-center justify-center rounded-full hover:bg-brand/10 transition-all duration-200 hover:scale-110 active:scale-95 group">
+              <i class="far fa-bell text-dark text-lg transition-transform duration-200 group-hover:animate-pulse"></i>
+              <span id="notificationBadge" class="absolute -top-1 -right-1 min-w-[18px] h-[18px] bg-red-500 rounded-full transition-transform duration-200 group-hover:scale-125 flex items-center justify-center text-white text-[10px] font-bold px-1 hidden"></span>
+            </button>
+            
+            <!-- Notification Dropdown -->
+            <div id="notificationDropdown" class="hidden absolute right-0 mt-2 w-80 bg-white rounded-2xl shadow-2xl border border-gray-100 z-50 overflow-hidden transform transition-all duration-300 opacity-0 scale-95">
+              <div class="px-4 py-3 border-b border-gray-100 bg-cream flex items-center justify-between">
+                <h3 class="font-bold text-dark">Thông báo</h3>
+                <button onclick="markAllAsRead()" class="text-sm text-brand hover:text-brandDark font-semibold transition-colors duration-200">
+                  Đánh dấu đã đọc tất cả
+                </button>
+              </div>
+              <div class="max-h-96 overflow-y-auto" id="notificationList">
+                <!-- Notifications will be inserted here -->
+              </div>
+              <div class="px-4 py-3 border-t border-gray-100 bg-cream text-center">
+                <button onclick="closeNotificationDropdown()" class="text-sm text-brand hover:text-brandDark font-semibold transition-colors duration-200">
+                  Đóng
+                </button>
+              </div>
+            </div>
+          </div>
+          <div
+            class="w-10 h-10 rounded-full bg-gradient-to-tr from-brand to-brandDark text-white flex items-center justify-center font-bold cursor-pointer transition-all duration-200 hover:scale-110 hover:shadow-lg active:scale-95">
+            A</div>
+        </div>
+      </div>
+    </header>
+
+    <main class="p-6">
+      <div class="space-y-6">
+
+        <!-- Header -->
+        <div class="flex items-center justify-between">
+          <div>
+            <h1 class="text-3xl font-serif font-bold text-dark mb-2">Quản lý tài chính</h1>
+            <p class="text-gray-500">Theo dõi doanh thu và lịch sử giao dịch</p>
+          </div>
+          <div class="flex gap-3">
+            <select id="dateFilter" onchange="filterByDate()"
+              class="px-4 py-2.5 border border-gray-200 rounded-xl outline-none focus:border-brand transition-all duration-200 hover:border-brand hover:shadow-md cursor-pointer">
+              <option value="today">Hôm nay</option>
+              <option value="week">Tuần này</option>
+              <option value="month">Tháng này</option>
+              <option value="year">Năm nay</option>
+              <option value="custom">Tùy chọn</option>
+            </select>
+
+            <button onclick="exportReport()"
+              class="px-6 py-2.5 rounded-full bg-brand text-white text-sm font-bold shadow-lg hover:bg-brandDark transition-all duration-200 hover:scale-105 active:scale-95">
+              <i class="fas fa-download mr-2"></i>Xuất báo cáo
+            </button>
+          </div>
+        </div>
+
+        <!-- KPI Cards -->
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+          <!-- Số dư khả dụng -->
+          <div class="bg-white rounded-xl shadow p-6 transition-all duration-300 hover:shadow-xl hover:scale-[1.02] group">
+            <div class="mb-4">
+              <p class="text-gray-600 text-sm font-medium mb-2 transition-colors duration-200 group-hover:text-brand">Số dư khả dụng</p>
+              <h3 class="text-3xl font-bold text-dark mb-3 transition-colors duration-200 group-hover:text-brand">5.250.000đ</h3>
+            </div>
+            <button onclick="openWithdrawModal()"
+              class="w-full py-2 px-4 bg-brand text-white rounded-lg hover:bg-brandDark transition-all duration-200 hover:scale-105 hover:shadow-lg active:scale-95 text-sm font-semibold">
+              <i class="fas fa-money-bill-wave mr-2"></i>Rút tiền
+            </button>
+          </div>
+
+          <!-- Chờ đối soát -->
+          <div class="bg-white rounded-xl shadow p-6 transition-all duration-300 hover:shadow-xl hover:scale-[1.02] group">
+            <div class="mb-4">
+              <div class="flex items-center gap-2 mb-2">
+                <p class="text-gray-600 text-sm font-medium transition-colors duration-200 group-hover:text-brand">Chờ đối soát</p>
+                <div class="relative group/tooltip">
+                  <i class="fas fa-info-circle text-gray-400 text-xs cursor-help transition-all duration-200 hover:text-brand hover:scale-110"></i>
+                  <div class="absolute left-0 bottom-full mb-2 w-48 p-2 bg-gray-800 text-white text-xs rounded-lg opacity-0 invisible group-hover/tooltip:opacity-100 group-hover/tooltip:visible transition-all duration-200 z-10">
+                    Tiền sẽ về ví sau 24h
+                  </div>
+                </div>
+              </div>
+              <h3 class="text-3xl font-bold text-dark transition-colors duration-200 group-hover:text-brand">1.800.000đ</h3>
+            </div>
+            <p class="text-xs text-gray-500 transition-colors duration-200 group-hover:text-gray-700">Sẽ về ví sau 24h</p>
+          </div>
+
+          <!-- Tổng doanh thu -->
+          <div class="bg-white rounded-xl shadow p-6 transition-all duration-300 hover:shadow-xl hover:scale-[1.02] group">
+            <div class="mb-4">
+              <p class="text-gray-600 text-sm font-medium mb-2 transition-colors duration-200 group-hover:text-brand">Tổng doanh thu</p>
+              <h3 class="text-3xl font-bold text-dark transition-colors duration-200 group-hover:text-brand">45.000.000đ</h3>
+            </div>
+            <p class="text-xs text-green-600 font-semibold transition-all duration-200 group-hover:text-green-700">
+              <i class="fas fa-arrow-up mr-1 transition-transform duration-200 group-hover:scale-110"></i>+12.5% so với tháng trước
+            </p>
+          </div>
+
+          <!-- Đơn hàng đã xong -->
+          <div class="bg-white rounded-xl shadow p-6 transition-all duration-300 hover:shadow-xl hover:scale-[1.02] group">
+            <div class="mb-4">
+              <p class="text-gray-600 text-sm font-medium mb-2 transition-colors duration-200 group-hover:text-brand">Đơn hàng đã xong</p>
+              <h3 class="text-3xl font-bold text-dark transition-colors duration-200 group-hover:text-brand">120 đơn</h3>
+            </div>
+            <p class="text-xs text-gray-500 transition-colors duration-200 group-hover:text-gray-700">Tổng số đơn hoàn thành</p>
+          </div>
+        </div>
+
+        <!-- Transaction History Table -->
+        <div class="bg-white rounded-xl shadow overflow-hidden transition-all duration-300 hover:shadow-xl">
+          <div class="px-6 py-4 border-b border-gray-100">
+            <h2 class="text-xl font-bold text-dark transition-colors duration-200 hover:text-brand cursor-default">Biến động số dư</h2>
+          </div>
+          
+          <div class="overflow-x-auto">
+            <table class="w-full">
+              <thead class="bg-cream">
+                <tr>
+                  <th class="px-6 py-4 text-left text-xs font-semibold text-gray-600 uppercase transition-colors duration-200 hover:text-dark cursor-default">Thời gian</th>
+                  <th class="px-6 py-4 text-left text-xs font-semibold text-gray-600 uppercase transition-colors duration-200 hover:text-dark cursor-default">Loại giao dịch</th>
+                  <th class="px-6 py-4 text-right text-xs font-semibold text-gray-600 uppercase transition-colors duration-200 hover:text-dark cursor-default">Giá trị đơn</th>
+                  <th class="px-6 py-4 text-right text-xs font-semibold text-gray-600 uppercase transition-colors duration-200 hover:text-dark cursor-default">Phí hoa hồng (8%)</th>
+                  <th class="px-6 py-4 text-right text-xs font-semibold text-gray-600 uppercase transition-colors duration-200 hover:text-dark cursor-default">Thực nhận</th>
+                  <th class="px-6 py-4 text-center text-xs font-semibold text-gray-600 uppercase transition-colors duration-200 hover:text-dark cursor-default">Trạng thái</th>
+                </tr>
+              </thead>
+              <tbody id="transactionsTableBody" class="divide-y divide-gray-100">
+                <!-- Transactions will be rendered by JavaScript -->
+              </tbody>
+            </table>
+          </div>
+
+          <!-- Pagination -->
+          <div class="flex items-center justify-between px-6 py-4 border-t border-gray-100">
+            <p class="text-sm text-gray-600">Hiển thị <span class="font-semibold transition-colors duration-200 hover:text-brand cursor-default" id="paginationInfo">1-6</span> trong tổng số <span
+                class="font-semibold transition-colors duration-200 hover:text-brand cursor-default" id="totalTransactions">24</span> giao dịch</p>
+            <div class="flex gap-2" id="paginationButtons">
+              <!-- Pagination buttons will be rendered by JavaScript -->
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </main>
+  </div>
+
+  <!-- Confirmation Modal -->
+  <div id="confirmModal"
+    class="fixed inset-0 bg-black/40 hidden items-center justify-center z-50 transition-opacity duration-300">
+    <div class="bg-white rounded-xl w-full max-w-md p-6 transform transition-all duration-300 scale-95 opacity-0 shadow-2xl" id="confirmModalContent">
+      <div class="flex items-start gap-4">
+        <div class="flex-shrink-0 w-12 h-12 rounded-full bg-blue-100 text-blue-600 flex items-center justify-center text-2xl transition-all duration-200 hover:scale-110 hover:bg-blue-200 hover:shadow-lg">
+          <i class="fas fa-question-circle transition-transform duration-200 hover:rotate-12"></i>
+        </div>
+        <div class="flex-1">
+          <h3 id="confirmTitle" class="text-xl font-bold text-dark mb-2 transition-colors duration-200 hover:text-brand">Xác nhận xuất báo cáo</h3>
+          <p id="confirmMessage" class="text-gray-600 mb-6 transition-colors duration-200 hover:text-gray-700">Bạn có chắc chắn muốn xuất báo cáo tài chính không?</p>
+          <div class="flex justify-end gap-3">
+            <button onclick="closeConfirmModal()" 
+              class="px-5 py-2.5 border border-gray-300 rounded-lg hover:bg-gray-50 transition-all duration-200 hover:scale-105 active:scale-95 font-medium">
+              Không
+            </button>
+            <button onclick="confirmExportReport()" 
+              class="px-5 py-2.5 bg-brand text-white rounded-lg hover:bg-brandDark transition-all duration-200 hover:scale-105 active:scale-95 font-semibold">
+              Có
+            </button>
+          </div>
+        </div>
+        <button onclick="closeConfirmModal()" 
+          class="text-gray-400 hover:text-black transition-all duration-200 hover:scale-110 hover:rotate-90 active:scale-95 w-8 h-8 flex items-center justify-center rounded-full hover:bg-gray-100 flex-shrink-0">
+          <i class="fas fa-times"></i>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Notification Modal -->
+  <div id="notificationModal"
+    class="fixed inset-0 bg-black/40 hidden items-center justify-center z-50 transition-opacity duration-300">
+    <div class="bg-white rounded-xl w-full max-w-md p-6 transform transition-all duration-300 scale-95 opacity-0 shadow-2xl" id="notificationModalContent">
+      <div class="flex items-start gap-4">
+        <div id="notificationIcon" class="flex-shrink-0 w-12 h-12 rounded-full flex items-center justify-center text-2xl transition-all duration-200 hover:scale-110 hover:shadow-lg">
+          <!-- Icon will be set by JavaScript -->
+        </div>
+        <div class="flex-1">
+          <h3 id="notificationTitle" class="text-xl font-bold text-dark mb-2 transition-colors duration-200 hover:text-brand"></h3>
+          <div id="notificationMessage" class="text-gray-600 mb-4 whitespace-pre-line transition-colors duration-200 hover:text-gray-700"></div>
+          <div class="flex justify-end">
+            <button onclick="closeNotificationModal()" 
+              class="px-6 py-2.5 bg-brand text-white rounded-lg hover:bg-brandDark transition-all duration-200 hover:scale-105 active:scale-95 font-semibold">
+              Đóng
+            </button>
+          </div>
+        </div>
+        <button onclick="closeNotificationModal()" 
+          class="text-gray-400 hover:text-black transition-all duration-200 hover:scale-110 hover:rotate-90 active:scale-95 w-8 h-8 flex items-center justify-center rounded-full hover:bg-gray-100 flex-shrink-0">
+          <i class="fas fa-times"></i>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Withdraw Modal -->
+  <div id="withdrawModal"
+    class="fixed inset-0 bg-black/40 hidden items-center justify-center z-50 transition-opacity duration-300">
+    <div class="bg-white rounded-xl w-full max-w-md p-6 transform transition-all duration-300 scale-95 opacity-0" id="withdrawModalContent">
+      <div class="flex items-center justify-between mb-6">
+        <h3 class="text-2xl font-bold text-dark">Rút tiền</h3>
+        <button onclick="closeWithdrawModal()" 
+          class="text-gray-400 hover:text-black transition-all duration-200 hover:scale-110 hover:rotate-90 active:scale-95 w-8 h-8 flex items-center justify-center rounded-full hover:bg-gray-100">
+          <i class="fas fa-times"></i>
+        </button>
+      </div>
+
+      <form id="withdrawForm" class="space-y-4">
+        <!-- Available Balance -->
+        <div class="bg-cream rounded-lg p-4 mb-4 transition-all duration-200 hover:bg-brand/5 hover:shadow-md group">
+          <p class="text-sm text-gray-600 mb-1 transition-colors duration-200 group-hover:text-gray-700">Số dư khả dụng</p>
+          <p class="text-2xl font-bold text-dark transition-colors duration-200 group-hover:text-brand">5.250.000đ</p>
+        </div>
+
+        <!-- Amount -->
+        <div>
+          <label class="block text-sm font-medium text-gray-700 mb-2 transition-colors duration-200 hover:text-dark">Số tiền muốn rút (VNĐ)</label>
+          <input type="number" id="withdrawAmount" placeholder="Nhập số tiền" min="100000" max="5250000"
+            class="w-full border rounded-lg px-4 py-3 focus:outline-none focus:ring-2 focus:ring-brand focus:border-transparent transition-all duration-200 hover:border-brand hover:shadow-sm"
+            oninput="calculateFee()">
+          <p class="text-xs text-gray-500 mt-1 transition-colors duration-200 hover:text-gray-600">Số tiền tối thiểu: 100.000đ</p>
+        </div>
+
+        <!-- Bank Selection -->
+        <div>
+          <label class="block text-sm font-medium text-gray-700 mb-2 transition-colors duration-200 hover:text-dark">Ngân hàng nhận tiền</label>
+          <select id="bankSelect" 
+            class="w-full border rounded-lg px-4 py-3 focus:outline-none focus:ring-2 focus:ring-brand focus:border-transparent transition-all duration-200 hover:border-brand hover:shadow-sm cursor-pointer">
+            <option value="">Chọn ngân hàng</option>
+            <option value="vietcombank">Vietcombank - ****1234</option>
+            <option value="techcombank">Techcombank - ****5678</option>
+            <option value="bidv">BIDV - ****9012</option>
+            <option value="acb">ACB - ****3456</option>
+            <option value="vietinbank">Vietinbank - ****7890</option>
+          </select>
+        </div>
+
+        <!-- Fee Display -->
+        <div class="bg-gray-50 rounded-lg p-4 space-y-2 transition-all duration-200 hover:bg-gray-100 hover:shadow-md group">
+          <div class="flex justify-between items-center">
+            <span class="text-sm text-gray-600 transition-colors duration-200 group-hover:text-gray-700">Số tiền rút:</span>
+            <span class="font-semibold text-dark transition-colors duration-200 group-hover:text-brand" id="displayAmount">0đ</span>
+          </div>
+          <div class="flex justify-between items-center">
+            <span class="text-sm text-gray-600 transition-colors duration-200 group-hover:text-gray-700">Phí rút tiền:</span>
+            <span class="font-semibold text-red-600 transition-transform duration-200 group-hover:scale-105" id="displayFee">0đ</span>
+          </div>
+          <div class="border-t border-gray-200 pt-2 flex justify-between items-center">
+            <span class="font-semibold text-gray-700 transition-colors duration-200 group-hover:text-dark">Số tiền thực nhận:</span>
+            <span class="font-bold text-green-600 text-lg transition-transform duration-200 group-hover:scale-110" id="displayNetAmount">0đ</span>
+          </div>
+        </div>
+
+        <!-- Submit Button -->
+        <div class="flex justify-end gap-3 mt-6">
+          <button type="button" onclick="closeWithdrawModal()" 
+            class="px-5 py-2.5 border rounded-lg hover:bg-gray-50 transition-all duration-200 hover:scale-105 active:scale-95 font-medium">
+            Hủy
+          </button>
+          <button type="button" onclick="submitWithdraw()" 
+            class="px-5 py-2.5 bg-brand text-white rounded-lg hover:bg-brandDark transition-all duration-200 hover:scale-105 hover:shadow-lg active:scale-95 font-semibold">
+            Xác nhận rút tiền
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    function toggleSidebar() {
+      document.getElementById("sidebar").classList.toggle("-translate-x-full");
+      document.getElementById("sidebarOverlay").classList.toggle("hidden");
+    }
+
+    // Notification Modal Functions
+    function showNotificationModal(type, title, message) {
+      const modal = document.getElementById("notificationModal");
+      const modalContent = document.getElementById("notificationModalContent");
+      const iconDiv = document.getElementById("notificationIcon");
+      const titleEl = document.getElementById("notificationTitle");
+      const messageEl = document.getElementById("notificationMessage");
+      
+      // Set icon and colors based on type
+      let iconClass = '';
+      let bgClass = '';
+      
+      switch(type) {
+        case 'success':
+          iconClass = 'fas fa-check-circle';
+          bgClass = 'bg-green-100 text-green-600';
+          break;
+        case 'error':
+          iconClass = 'fas fa-exclamation-circle';
+          bgClass = 'bg-red-100 text-red-600';
+          break;
+        case 'warning':
+          iconClass = 'fas fa-exclamation-triangle';
+          bgClass = 'bg-yellow-100 text-yellow-600';
+          break;
+        case 'info':
+        default:
+          iconClass = 'fas fa-info-circle';
+          bgClass = 'bg-blue-100 text-blue-600';
+          break;
+      }
+      
+      iconDiv.className = `flex-shrink-0 w-12 h-12 rounded-full flex items-center justify-center text-2xl transition-all duration-200 hover:scale-110 hover:shadow-lg ${bgClass}`;
+      iconDiv.innerHTML = `<i class="${iconClass} transition-transform duration-200 hover:rotate-12"></i>`;
+      titleEl.textContent = title;
+      messageEl.textContent = message;
+      
+      modal.classList.remove("hidden");
+      modal.classList.add("flex");
+      
+      // Trigger animation
+      setTimeout(() => {
+        modalContent.classList.remove("scale-95", "opacity-0");
+        modalContent.classList.add("scale-100", "opacity-100");
+      }, 10);
+    }
+
+    function closeNotificationModal() {
+      const modal = document.getElementById("notificationModal");
+      const modalContent = document.getElementById("notificationModalContent");
+      
+      modalContent.classList.remove("scale-100", "opacity-100");
+      modalContent.classList.add("scale-95", "opacity-0");
+      
+      setTimeout(() => {
+        modal.classList.add("hidden");
+        modal.classList.remove("flex");
+      }, 300);
+    }
+
+    // Close notification modal when clicking outside
+    document.getElementById("notificationModal")?.addEventListener("click", function(e) {
+      if (e.target === this) {
+        closeNotificationModal();
+      }
+    });
+
+    // Confirmation Modal Functions
+    function showConfirmModal(title, message, onConfirm) {
+      const modal = document.getElementById("confirmModal");
+      const modalContent = document.getElementById("confirmModalContent");
+      const titleEl = document.getElementById("confirmTitle");
+      const messageEl = document.getElementById("confirmMessage");
+      
+      titleEl.textContent = title || "Xác nhận";
+      messageEl.textContent = message || "Bạn có chắc chắn muốn thực hiện hành động này không?";
+      
+      // Store confirm callback
+      window.confirmCallback = onConfirm;
+      
+      modal.classList.remove("hidden");
+      modal.classList.add("flex");
+      
+      // Trigger animation
+      setTimeout(() => {
+        modalContent.classList.remove("scale-95", "opacity-0");
+        modalContent.classList.add("scale-100", "opacity-100");
+      }, 10);
+    }
+
+    function closeConfirmModal() {
+      const modal = document.getElementById("confirmModal");
+      const modalContent = document.getElementById("confirmModalContent");
+      
+      modalContent.classList.remove("scale-100", "opacity-100");
+      modalContent.classList.add("scale-95", "opacity-0");
+      
+      setTimeout(() => {
+        modal.classList.add("hidden");
+        modal.classList.remove("flex");
+        window.confirmCallback = null;
+      }, 300);
+    }
+
+    function confirmExportReport() {
+      closeConfirmModal();
+      // Execute the actual export after confirmation
+      if (window.confirmCallback) {
+        window.confirmCallback();
+      }
+    }
+
+    // Close confirmation modal when clicking outside
+    document.getElementById("confirmModal")?.addEventListener("click", function(e) {
+      if (e.target === this) {
+        closeConfirmModal();
+      }
+    });
+
+    function openWithdrawModal() {
+      const modal = document.getElementById("withdrawModal");
+      const modalContent = document.getElementById("withdrawModalContent");
+      
+      // Reset form
+      document.getElementById("withdrawAmount").value = "";
+      document.getElementById("bankSelect").value = "";
+      calculateFee();
+      
+      modal.classList.remove("hidden");
+      modal.classList.add("flex");
+      
+      // Trigger animation
+      setTimeout(() => {
+        modalContent.classList.remove("scale-95", "opacity-0");
+        modalContent.classList.add("scale-100", "opacity-100");
+      }, 10);
+    }
+
+    function closeWithdrawModal() {
+      const modal = document.getElementById("withdrawModal");
+      const modalContent = document.getElementById("withdrawModalContent");
+      
+      modalContent.classList.remove("scale-100", "opacity-100");
+      modalContent.classList.add("scale-95", "opacity-0");
+      
+      setTimeout(() => {
+        modal.classList.add("hidden");
+        modal.classList.remove("flex");
+      }, 300);
+    }
+
+    function calculateFee() {
+      const amount = parseFloat(document.getElementById("withdrawAmount").value) || 0;
+      const feeRate = 0.01; // 1% phí rút tiền
+      const fee = Math.round(amount * feeRate);
+      const netAmount = amount - fee;
+      
+      document.getElementById("displayAmount").textContent = formatCurrency(amount);
+      document.getElementById("displayFee").textContent = formatCurrency(fee);
+      document.getElementById("displayNetAmount").textContent = formatCurrency(netAmount);
+    }
+
+    function formatCurrency(amount) {
+      return new Intl.NumberFormat('vi-VN').format(amount) + 'đ';
+    }
+
+    function submitWithdraw() {
+      const amount = parseFloat(document.getElementById("withdrawAmount").value);
+      const bank = document.getElementById("bankSelect").value;
+      
+      if (!amount || amount < 100000) {
+        showNotificationModal('error', 'Lỗi', 'Vui lòng nhập số tiền tối thiểu 100.000đ!');
+        return;
+      }
+      
+      if (amount > 5250000) {
+        showNotificationModal('error', 'Lỗi', 'Số tiền rút không được vượt quá số dư khả dụng!');
+        return;
+      }
+      
+      if (!bank) {
+        showNotificationModal('error', 'Lỗi', 'Vui lòng chọn ngân hàng nhận tiền!');
+        return;
+      }
+      
+      // Here you would typically send data to server
+      console.log("Rút tiền:", { amount, bank });
+      showNotificationModal('success', 'Thành công', 'Yêu cầu rút tiền đã được gửi thành công! Tiền sẽ được chuyển vào tài khoản trong vòng 1-2 ngày làm việc.');
+      
+      closeWithdrawModal();
+      // In a real app, you would refresh the balance and transaction list here
+    }
+
+    // Close modal when clicking outside
+    document.getElementById("withdrawModal")?.addEventListener("click", function(e) {
+      if (e.target === this) {
+        closeWithdrawModal();
+      }
+    });
+
+    // Transaction Data
+    const allTransactions = [
+      { date: "20/12/2025", time: "14:30", type: "Thu nhập từ đơn hàng", ref: "#BK20240001", orderValue: 500000, fee: 40000, received: 460000, status: "success" },
+      { date: "19/12/2025", time: "16:45", type: "Thu nhập từ đơn hàng", ref: "#BK20240002", orderValue: 380000, fee: 30400, received: 349600, status: "success" },
+      { date: "19/12/2025", time: "10:20", type: "Rút tiền về ngân hàng", ref: "Vietcombank - ****1234", orderValue: null, fee: null, received: -2000000, status: "success" },
+      { date: "18/12/2025", time: "15:10", type: "Thu nhập từ đơn hàng", ref: "#BK20240003", orderValue: 750000, fee: 60000, received: 690000, status: "processing" },
+      { date: "17/12/2025", time: "11:30", type: "Thu nhập từ đơn hàng", ref: "#BK20240004", orderValue: 220000, fee: 17600, received: 202400, status: "success" },
+      { date: "16/12/2025", time: "09:15", type: "Rút tiền về ngân hàng", ref: "Techcombank - ****5678", orderValue: null, fee: null, received: -1500000, status: "success" },
+      { date: "15/12/2025", time: "14:20", type: "Thu nhập từ đơn hàng", ref: "#BK20240005", orderValue: 400000, fee: 32000, received: 368000, status: "success" },
+      { date: "14/12/2025", time: "13:45", type: "Thu nhập từ đơn hàng", ref: "#BK20240006", orderValue: 600000, fee: 48000, received: 552000, status: "success" },
+      { date: "13/12/2025", time: "16:30", type: "Thu nhập từ đơn hàng", ref: "#BK20240007", orderValue: 320000, fee: 25600, received: 294400, status: "success" },
+      { date: "12/12/2025", time: "10:15", type: "Rút tiền về ngân hàng", ref: "BIDV - ****9012", orderValue: null, fee: null, received: -1000000, status: "success" },
+      { date: "11/12/2025", time: "15:50", type: "Thu nhập từ đơn hàng", ref: "#BK20240008", orderValue: 450000, fee: 36000, received: 414000, status: "success" },
+      { date: "10/12/2025", time: "11:20", type: "Thu nhập từ đơn hàng", ref: "#BK20240009", orderValue: 280000, fee: 22400, received: 257600, status: "success" },
+      { date: "09/12/2025", time: "14:10", type: "Thu nhập từ đơn hàng", ref: "#BK20240010", orderValue: 550000, fee: 44000, received: 506000, status: "processing" },
+      { date: "08/12/2025", time: "09:30", type: "Thu nhập từ đơn hàng", ref: "#BK20240011", orderValue: 350000, fee: 28000, received: 322000, status: "success" },
+      { date: "07/12/2025", time: "16:45", type: "Thu nhập từ đơn hàng", ref: "#BK20240012", orderValue: 420000, fee: 33600, received: 386400, status: "success" },
+      { date: "06/12/2025", time: "12:00", type: "Rút tiền về ngân hàng", ref: "ACB - ****3456", orderValue: null, fee: null, received: -800000, status: "success" },
+      { date: "05/12/2025", time: "13:25", type: "Thu nhập từ đơn hàng", ref: "#BK20240013", orderValue: 480000, fee: 38400, received: 441600, status: "success" },
+      { date: "04/12/2025", time: "10:40", type: "Thu nhập từ đơn hàng", ref: "#BK20240014", orderValue: 300000, fee: 24000, received: 276000, status: "success" },
+      { date: "03/12/2025", time: "15:15", type: "Thu nhập từ đơn hàng", ref: "#BK20240015", orderValue: 650000, fee: 52000, received: 598000, status: "success" },
+      { date: "02/12/2025", time: "11:50", type: "Thu nhập từ đơn hàng", ref: "#BK20240016", orderValue: 370000, fee: 29600, received: 340400, status: "success" },
+      { date: "01/12/2025", time: "14:35", type: "Thu nhập từ đơn hàng", ref: "#BK20240017", orderValue: 520000, fee: 41600, received: 478400, status: "processing" },
+      { date: "30/11/2025", time: "09:20", type: "Thu nhập từ đơn hàng", ref: "#BK20240018", orderValue: 290000, fee: 23200, received: 266800, status: "success" },
+      { date: "29/11/2025", time: "16:10", type: "Rút tiền về ngân hàng", ref: "Vietinbank - ****7890", orderValue: null, fee: null, received: -1200000, status: "success" },
+      { date: "28/11/2025", time: "12:45", type: "Thu nhập từ đơn hàng", ref: "#BK20240019", orderValue: 410000, fee: 32800, received: 377200, status: "success" }
+    ];
+
+    // Pagination settings
+    let currentPage = 1;
+    const itemsPerPage = 6;
+    const totalPages = Math.ceil(allTransactions.length / itemsPerPage);
+
+    // Format currency
+    function formatCurrency(amount) {
+      if (amount === null || amount === undefined) return '-';
+      return new Intl.NumberFormat('vi-VN').format(Math.abs(amount)) + 'đ';
+    }
+
+    // Render transaction row
+    function renderTransactionRow(transaction) {
+      const isWithdrawal = transaction.type.includes("Rút tiền");
+      const orderValueDisplay = transaction.orderValue ? formatCurrency(transaction.orderValue) : '<p class="text-gray-400">-</p>';
+      const feeDisplay = transaction.fee ? `<p class="text-red-600 font-medium">-${formatCurrency(transaction.fee)}</p>` : '<p class="text-gray-400">-</p>';
+      const receivedClass = transaction.received > 0 ? 'text-green-600' : 'text-red-600';
+      const receivedSign = transaction.received > 0 ? '+' : '';
+      const statusBadge = transaction.status === 'success' 
+        ? '<span class="badge bg-green-100 text-green-700">Thành công</span>'
+        : '<span class="badge bg-yellow-100 text-yellow-700">Đang xử lý</span>';
+      const refClass = isWithdrawal ? 'text-gray-500' : 'text-brand';
+
+      return `
+        <tr class="hover:bg-cream transition-all duration-200 group">
+          <td class="px-6 py-4">
+            <p class="text-sm text-gray-600 transition-colors duration-200 group-hover:text-dark">${transaction.date}</p>
+            <p class="text-xs text-gray-500 transition-colors duration-200 group-hover:text-gray-600">${transaction.time}</p>
+          </td>
+          <td class="px-6 py-4">
+            <p class="text-dark font-medium transition-colors duration-200 group-hover:text-brand">${transaction.type}</p>
+            <p class="text-sm ${refClass} transition-all duration-200 group-hover:font-semibold">${transaction.ref}</p>
+          </td>
+          <td class="px-6 py-4 text-right">
+            ${orderValueDisplay.includes('<p') ? orderValueDisplay.replace('font-semibold', 'font-semibold transition-colors duration-200 group-hover:text-brand') : orderValueDisplay}
+          </td>
+          <td class="px-6 py-4 text-right">
+            ${feeDisplay}
+          </td>
+          <td class="px-6 py-4 text-right">
+            <p class="${receivedClass} font-bold transition-transform duration-200 group-hover:scale-105">${receivedSign}${formatCurrency(transaction.received)}</p>
+          </td>
+          <td class="px-6 py-4 text-center">
+            ${statusBadge.replace('badge', 'badge transition-all duration-200 group-hover:scale-105')}
+          </td>
+        </tr>
+      `;
+    }
+
+    // Render table
+    function renderTable() {
+      const tbody = document.getElementById("transactionsTableBody");
+      const startIndex = (currentPage - 1) * itemsPerPage;
+      const endIndex = startIndex + itemsPerPage;
+      const currentTransactions = allTransactions.slice(startIndex, endIndex);
+
+      tbody.innerHTML = currentTransactions.map(renderTransactionRow).join('');
+
+      // Update pagination info
+      const start = startIndex + 1;
+      const end = Math.min(endIndex, allTransactions.length);
+      document.getElementById("paginationInfo").textContent = `${start}-${end}`;
+      document.getElementById("totalTransactions").textContent = allTransactions.length;
+
+      // Render pagination buttons
+      renderPagination();
+    }
+
+    // Render pagination buttons
+    function renderPagination() {
+      const paginationDiv = document.getElementById("paginationButtons");
+      let buttonsHTML = '';
+
+      // Previous button
+      buttonsHTML += `
+        <button onclick="goToPage(${currentPage - 1})" 
+          ${currentPage === 1 ? 'disabled' : ''}
+          class="px-4 py-2 rounded-lg border border-gray-200 text-gray-600 hover:bg-gray-50 transition-all duration-200 hover:scale-105 active:scale-95 disabled:opacity-50 disabled:cursor-not-allowed">
+          Trước
+        </button>
+      `;
+
+      // Page number buttons
+      for (let i = 1; i <= totalPages; i++) {
+        if (i === 1 || i === totalPages || (i >= currentPage - 1 && i <= currentPage + 1)) {
+          buttonsHTML += `
+            <button onclick="goToPage(${i})" 
+              class="px-4 py-2 rounded-lg ${i === currentPage ? 'bg-brand text-white font-semibold' : 'border border-gray-200 text-gray-600 hover:bg-gray-50'} transition-all duration-200 hover:scale-105 active:scale-95">
+              ${i}
+            </button>
+          `;
+        } else if (i === currentPage - 2 || i === currentPage + 2) {
+          buttonsHTML += `<span class="px-2 text-gray-400">...</span>`;
+        }
+      }
+
+      // Next button
+      buttonsHTML += `
+        <button onclick="goToPage(${currentPage + 1})" 
+          ${currentPage === totalPages ? 'disabled' : ''}
+          class="px-4 py-2 rounded-lg border border-gray-200 text-gray-600 hover:bg-gray-50 transition-all duration-200 hover:scale-105 active:scale-95 disabled:opacity-50 disabled:cursor-not-allowed">
+          Sau
+        </button>
+      `;
+
+      paginationDiv.innerHTML = buttonsHTML;
+    }
+
+    // Go to specific page
+    function goToPage(page) {
+      if (page < 1 || page > totalPages) return;
+      currentPage = page;
+      renderTable();
+    }
+
+    // Initialize table on page load
+    document.addEventListener('DOMContentLoaded', function() {
+      renderTable();
+    });
+
+    // Date Filter Function
+    function filterByDate() {
+      const selectedValue = document.getElementById("dateFilter").value;
+      
+      if (selectedValue === "custom") {
+        // In a real app, you would open a date range picker
+        showNotificationModal('info', 'Thông báo', 'Chức năng chọn khoảng thời gian tùy chỉnh sẽ được cập nhật sớm!');
+        document.getElementById("dateFilter").value = "today";
+        return;
+      }
+      
+      // Here you would filter the transactions based on selected date
+      console.log("Lọc theo:", selectedValue);
+      
+      // In a real app, you would:
+      // 1. Get transactions from API filtered by date
+      // 2. Update the table with filtered data
+      // 3. Update KPI cards with filtered statistics
+      
+      // For now, just show a message
+      const dateLabels = {
+        "today": "Hôm nay",
+        "week": "Tuần này",
+        "month": "Tháng này",
+        "year": "Năm nay"
+      };
+      
+      if (dateLabels[selectedValue]) {
+        console.log(`Đã lọc dữ liệu cho: ${dateLabels[selectedValue]}`);
+        // You could add a visual indicator here
+      }
+    }
+
+    // Export Report Function - Show confirmation first
+    function exportReport() {
+      const selectedDate = document.getElementById("dateFilter").value;
+      const dateLabels = {
+        "today": "Hôm nay",
+        "week": "Tuần này",
+        "month": "Tháng này",
+        "year": "Năm nay",
+        "custom": "Tùy chọn"
+      };
+      const dateRange = dateLabels[selectedDate] || "Hôm nay";
+      
+      // Show confirmation modal
+      showConfirmModal(
+        "Xác nhận xuất báo cáo",
+        `Bạn có chắc chắn muốn xuất báo cáo tài chính cho "${dateRange}" không?`,
+        performExportReport
+      );
+    }
+
+    // Actual export function (called after confirmation)
+    function performExportReport() {
+      const selectedDate = document.getElementById("dateFilter").value;
+      const dateLabels = {
+        "today": "Hôm nay",
+        "week": "Tuần này",
+        "month": "Tháng này",
+        "year": "Năm nay",
+        "custom": "Tùy chọn"
+      };
+      
+      const dateRange = dateLabels[selectedDate] || "Hôm nay";
+      const today = new Date();
+      const dateStr = today.toLocaleDateString('vi-VN');
+      
+      // Filter transactions based on date (in a real app, this would be done server-side)
+      let filteredTransactions = allTransactions;
+      
+      // Calculate statistics
+      const totalIncome = filteredTransactions
+        .filter(t => t.received > 0)
+        .reduce((sum, t) => sum + t.received, 0);
+      
+      const totalWithdrawal = Math.abs(filteredTransactions
+        .filter(t => t.received < 0)
+        .reduce((sum, t) => sum + t.received, 0));
+      
+      const totalFee = filteredTransactions
+        .filter(t => t.fee !== null)
+        .reduce((sum, t) => sum + (t.fee || 0), 0);
+      
+      const completedOrders = filteredTransactions
+        .filter(t => t.type.includes("đơn hàng") && t.status === "success")
+        .length;
+      
+      // Create CSV content with BOM for UTF-8 (Excel compatibility)
+      let csvContent = '\uFEFF'; // BOM for UTF-8
+      
+      // Header
+      csvContent += `BÁO CÁO TÀI CHÍNH - ${dateRange}\n`;
+      csvContent += `Ngày xuất: ${dateStr}\n\n`;
+      
+      // Summary Section
+      csvContent += `=== TỔNG QUAN ===\n`;
+      csvContent += `Số dư khả dụng,5.250.000đ\n`;
+      csvContent += `Chờ đối soát,1.800.000đ\n`;
+      csvContent += `Tổng doanh thu,45.000.000đ\n`;
+      csvContent += `Đơn hàng đã xong,120 đơn\n`;
+      csvContent += `Tổng số giao dịch,${filteredTransactions.length} giao dịch\n\n`;
+      
+      // Statistics Section
+      csvContent += `=== THỐNG KÊ ===\n`;
+      csvContent += `Tổng thu nhập,${formatCurrency(totalIncome)}\n`;
+      csvContent += `Tổng rút tiền,${formatCurrency(totalWithdrawal)}\n`;
+      csvContent += `Tổng phí hoa hồng,${formatCurrency(totalFee)}\n`;
+      csvContent += `Số đơn hoàn thành,${completedOrders} đơn\n\n`;
+      
+      // Transactions Section
+      csvContent += `=== CHI TIẾT GIAO DỊCH ===\n`;
+      csvContent += `Thời gian,Loại giao dịch,Mã đơn/Ngân hàng,Giá trị đơn,Phí hoa hồng (8%),Thực nhận,Trạng thái\n`;
+      
+      filteredTransactions.forEach(transaction => {
+        const dateTime = `${transaction.date} ${transaction.time}`;
+        const orderValue = transaction.orderValue ? formatCurrency(transaction.orderValue) : '-';
+        const fee = transaction.fee ? formatCurrency(transaction.fee) : '-';
+        const received = transaction.received > 0 
+          ? `+${formatCurrency(transaction.received)}` 
+          : formatCurrency(transaction.received);
+        const status = transaction.status === 'success' ? 'Thành công' : 'Đang xử lý';
+        
+        csvContent += `${dateTime},"${transaction.type}","${transaction.ref}",${orderValue},${fee},${received},${status}\n`;
+      });
+      
+      // Create blob with UTF-8 BOM
+      const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+      const link = document.createElement('a');
+      const url = URL.createObjectURL(blob);
+      
+      // Generate filename with date
+      const filename = `bao-cao-tai-chinh-${dateRange.toLowerCase().replace(/\s+/g, '-')}-${today.toISOString().split('T')[0]}.csv`;
+      
+      link.setAttribute('href', url);
+      link.setAttribute('download', filename);
+      link.style.visibility = 'hidden';
+      
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+      
+      // Clean up
+      setTimeout(() => URL.revokeObjectURL(url), 100);
+      
+      // Show success message
+      showNotificationModal('success', 'Xuất báo cáo thành công', `Báo cáo "${dateRange}" đã được xuất thành công!\n\nFile: ${filename}`);
+    }
+  </script>
+  <!-- Link với notifications.js -->
+  <script src="js/notifications.js"></script>
+
+</body>
+
+</html>
+

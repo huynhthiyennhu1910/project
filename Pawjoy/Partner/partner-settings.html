@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cài đặt - PawJoy Partner</title>
+  <link rel="icon" type="image/png" href="../../assets/images/logo/logo_color.png" />
+  <link rel="apple-touch-icon" href="../../assets/images/logo/logo_color.png" />
+
+   <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Font Awesome -->
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet" />
+
+  <!-- Google Fonts -->
+  <link
+    href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+            serif: ['"Playfair Display"', 'serif'],
+          },
+          colors: {
+            brand: "#D97706",
+            brandDark: "#92400E",
+            cream: "#FDFBF7",
+            dark: "#3F2212",
+          }
+        }
+      }
+    }
+  </script>
+  <!-- Link với partner-settings.css -->
+  <link rel="stylesheet" href="styles/partner-settings.css">
+</head>
+
+<body class="font-sans bg-cream text-dark">
+    <!-- SIDEBAR OVERLAY (MOBILE) -->
+  <div id="sidebarOverlay"
+    onclick="toggleSidebar()"
+    class="fixed inset-0 bg-black/50 z-30 hidden lg:hidden"></div>
+
+  <!-- SIDEBAR -->
+  <aside id="sidebar"
+  class="fixed left-0 top-0 h-screen bg-white shadow-lg w-64 z-40
+         transform -translate-x-full lg:translate-x-0
+         transition-transform duration-300">
+
+    <div class="flex flex-col h-full">
+
+      <!-- Logo -->
+      <div class="h-20 flex items-center px-6 border-b">
+        <a href="partner-dashboard.html" class="flex items-center gap-3 group">
+          <img 
+                src="./assets/images/logo/logo_color.png" 
+                alt="PawJoy Logo" 
+                class="h-16 md:auto w-auto object-contain transition-all duration-300 group-hover:scale-110 group-hover:rotate-2"
+                onerror="this.src='../../assets/images/logo/logo_color.png'"
+            />
+        </a>
+      </div>
+
+      <!-- Menu - Side bar -->
+      <nav class="flex-1 py-6 px-4 space-y-1">
+
+        <!-- Tổng quan - dashboard-->
+        <a href="partner-dashboard.html"
+      class="flex items-center gap-3 px-4 py-3 rounded-xl text-gray-600 hover:bg-gray-50 hover:text-brand transition-all duration-200 hover:scale-105 hover:shadow-md group">
+      <i class="fas fa-chart-pie transition-transform duration-200 group-hover:rotate-12"></i>
+      <span class="transition-colors duration-200">Tổng quan</span>
+    </a>
+
+        <!-- Quản lý cửa hàng -->
+    <a href="partner-shopmana.html"
+      class="flex items-center gap-3 px-4 py-3 rounded-xl text-gray-600 hover:bg-gray-50 hover:text-brand transition-all duration-200 hover:scale-105 hover:shadow-md group">
+      <i class="fas fa-store transition-transform duration-200 group-hover:scale-110"></i>
+      <span class="transition-colors duration-200">Quản lý cửa hàng</span>
+    </a>
+
+        <!-- Quản lý dịch vụ -->
+        <a href="partner-servicemana.html"
+         class="flex items-center gap-3 px-4 py-3 rounded-xl text-gray-600 hover:bg-gray-50 hover:text-brand transition-all duration-200 hover:scale-105 hover:shadow-md group">
+          <i class="fas fa-concierge-bell transition-transform duration-200 group-hover:rotate-12"></i>
+          <span class="transition-colors duration-200">Quản lý dịch vụ</span>
+        </a>
+
+      <!-- Quản lý lịch đặt -->
+        <a href="partner-ordersmana.html"
+          class="flex items-center gap-3 px-4 py-3 rounded-xl text-gray-600 hover:bg-gray-50 hover:text-brand transition-all duration-200 hover:scale-105 hover:shadow-md group">
+          <i class="fas fa-calendar-alt transition-transform duration-200 group-hover:scale-110"></i>
+          <span class="transition-colors duration-200">Quản lý lịch đặt</span>
+        </a>
+
+      <!-- Quản lý tài chính -->
+        <a href="partner-financemana.html"
+          class="flex items-center gap-3 px-4 py-3 rounded-xl text-gray-600 hover:bg-gray-50 hover:text-brand transition-all duration-200 hover:scale-105 hover:shadow-md group">
+          <i class="fas fa-wallet transition-transform duration-200 group-hover:scale-110"></i>
+          <span class="transition-colors duration-200">Quản lý tài chính</span>
+        </a>
+
+      <!-- Khuyến mãi -->
+        <a href="partner-vouchers.html"
+         class="flex items-center gap-3 px-4 py-3 rounded-xl text-gray-600 hover:bg-gray-50 hover:text-brand transition-all duration-200 hover:scale-105 hover:shadow-md group">
+          <i class="fas fa-tags transition-transform duration-200 group-hover:rotate-12"></i>
+          <span class="transition-colors duration-200">Khuyến mãi</span>
+        </a>
+
+        <!-- Giờ hoạt động-->
+        <a href="partner-time.html"
+         class="flex items-center gap-3 px-4 py-3 rounded-xl text-gray-600 hover:bg-gray-50 hover:text-brand transition-all duration-200 hover:scale-105 hover:shadow-md group">
+          <i class="fas fa-clock transition-transform duration-200 group-hover:rotate-90"></i>
+          <span class="transition-colors duration-200">Giờ hoạt động</span>
+        </a>
+
+         <!-- Hỗ trợ-->
+        <a href="partner-support.html"
+          class="flex items-center gap-3 px-4 py-3 rounded-xl text-gray-600 hover:bg-gray-50 hover:text-brand transition-all duration-200 hover:scale-105 hover:shadow-md group">
+          <i class="fas fa-headset transition-transform duration-200 group-hover:scale-110"></i>
+          <span class="transition-colors duration-200">Hỗ trợ</span>
+        </a>
+        
+         <!-- Cài đặt-->
+        <a href="partner-settings.html"
+          class="flex items-center gap-3 px-4 py-3 rounded-xl bg-gradient-to-r from-brand/10 to-brand/5 text-brand font-semibold transition-all duration-200 hover:scale-105 hover:shadow-md group">
+          <i class="fas fa-cog transition-transform duration-200 group-hover:rotate-90"></i>
+          <span class="transition-colors duration-200">Cài đặt</span>
+        </a>
+
+      </nav>
+
+      <!-- Logout -->
+      <div class="border-t p-4">
+        <a href="#"
+          class="flex items-center gap-3 px-4 py-3 rounded-xl text-red-600 hover:bg-red-50 font-semibold transition-all duration-200 hover:scale-105 hover:shadow-md group">
+          <i class="fas fa-sign-out-alt transition-transform duration-200 group-hover:translate-x-1"></i>
+          <span class="transition-colors duration-200">Đăng xuất</span>
+        </a>
+      </div>
+
+      <!-- User -->
+      <div class="border-t border-gray-100 p-4">
+        <div class="flex items-center gap-3">
+          <div
+            class="w-10 h-10 rounded-full bg-gradient-to-tr from-brand to-brandDark text-white flex items-center justify-center font-bold">
+            A</div>
+      <div class="border-t p-4">
+        <p class="font-semibold text-sm">Trần Thị Minh Anh</p>
+        <p class="text-xs text-gray-500">anhtran.31231023215@...</p>
+      </div>
+
+    </div>
+  </aside>
+
+
+  <!-- Success Alert -->
+  <div id="successAlert" class="fixed top-24 right-6 z-50 hidden alert-slide-in">
+    <div class="bg-white rounded-2xl shadow-xl border-l-4 border-green-500 p-4 flex items-center gap-3">
+      <div class="w-10 h-10 rounded-full bg-green-100 flex items-center justify-center">
+        <i class="fas fa-check text-green-600"></i>
+      </div>
+      <div>
+        <p class="font-semibold text-dark" id="alertMessage"></p>
+      </div>
+      <button onclick="hideAlert()" class="ml-4 text-gray-400 hover:text-gray-600">
+        <i class="fas fa-times"></i>
+      </button>
+    </div>
+  </div>
+
+  <!-- MAIN CONTENT -->
+<div class="ml-0 lg:ml-64">
+    <header class="sticky top-0 z-30 bg-white/80 backdrop-blur-md border-b border-gray-100 shadow-sm">
+      <div class="h-20 px-6 flex items-center justify-between">
+
+        <!-- NÚT MỞ SIDEBAR (MOBILE) -->
+        <button onclick="toggleSidebar()"
+          class="lg:hidden w-10 h-10 rounded-xl hover:bg-gray-100 flex items-center justify-center transition-all duration-200 hover:scale-110 active:scale-95 group">
+          <i class="fas fa-bars text-xl transition-transform duration-200 group-hover:rotate-90"></i>
+        </button>
+
+        <div>
+          <h2 class="text-xl font-bold text-dark transition-colors duration-200 hover:text-brand cursor-default">CÀI ĐẶT</h2>
+        </div>
+        <div class="flex items-center gap-4">
+          <div class="relative">
+            <button id="notificationBtn" onclick="toggleNotificationDropdown()" class="relative w-10 h-10 flex items-center justify-center rounded-full hover:bg-brand/10 transition-all duration-200 hover:scale-110 active:scale-95 group">
+              <i class="far fa-bell text-dark text-lg transition-transform duration-200 group-hover:animate-pulse"></i>
+              <span id="notificationBadge" class="absolute -top-1 -right-1 min-w-[18px] h-[18px] bg-red-500 rounded-full transition-transform duration-200 group-hover:scale-125 flex items-center justify-center text-white text-[10px] font-bold px-1 hidden"></span>
+            </button>
+            
+            <!-- Notification Dropdown -->
+            <div id="notificationDropdown" class="hidden absolute right-0 mt-2 w-80 bg-white rounded-2xl shadow-2xl border border-gray-100 z-50 overflow-hidden transform transition-all duration-300 opacity-0 scale-95">
+              <div class="px-4 py-3 border-b border-gray-100 bg-cream flex items-center justify-between">
+                <h3 class="font-bold text-dark">Thông báo</h3>
+                <button onclick="markAllAsRead()" class="text-sm text-brand hover:text-brandDark font-semibold transition-colors duration-200">
+                  Đánh dấu đã đọc tất cả
+                </button>
+              </div>
+              <div class="max-h-96 overflow-y-auto" id="notificationList">
+                <!-- Notifications will be inserted here -->
+              </div>
+              <div class="px-4 py-3 border-t border-gray-100 bg-cream text-center">
+                <button onclick="closeNotificationDropdown()" class="text-sm text-brand hover:text-brandDark font-semibold transition-colors duration-200">
+                  Đóng
+                </button>
+              </div>
+            </div>
+          </div>
+          <div
+            class="w-10 h-10 rounded-full bg-gradient-to-tr from-brand to-brandDark text-white flex items-center justify-center font-bold transition-all duration-200 hover:scale-110 hover:shadow-lg cursor-pointer">
+            A</div>
+        </div>
+      </div>
+    </header>
+
+    <main class="p-6">
+      <div class="space-y-6">
+
+<!--Header -->
+        <div>
+          <h1 class="text-3xl font-serif font-bold text-dark mb-2 transition-colors duration-200 hover:text-brand cursor-default">Cài đặt</h1>
+          <p class="text-gray-500 transition-colors duration-200 hover:text-gray-700">Quản lý cấu hình hệ thống</p>
+        </div>
+
+        <!-- Profile Settings -->
+        <div class="card">
+          <h3 class="text-xl font-bold text-dark mb-6 flex items-center gap-2">
+            <i class="fas fa-user-circle text-brand"></i> Thông tin cá nhân
+          </h3>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <div>
+              <label class="block text-sm font-semibold text-dark mb-2">Họ và tên</label>
+              <input type="text" id="profileName" value="Trần Thị Minh Anh"
+                class="w-full px-4 py-3 rounded-xl border border-gray-200 focus:border-brand focus:outline-none focus:ring-2 focus:ring-brand/20">
+            </div>
+            <div>
+              <label class="block text-sm font-semibold text-dark mb-2">Email</label>
+              <input type="email" id="profileEmail" value="anhtran.31231023215@..."
+                class="w-full px-4 py-3 rounded-xl border border-gray-200 focus:border-brand focus:outline-none focus:ring-2 focus:ring-brand/20">
+            </div>
+            <div>
+              <label class="block text-sm font-semibold text-dark mb-2">Số điện thoại</label>
+              <input type="tel" id="profilePhone" value="+84 889 659 267"
+                class="w-full px-4 py-3 rounded-xl border border-gray-200 focus:border-brand focus:outline-none focus:ring-2 focus:ring-brand/20">
+            </div>
+            <div>
+              <label class="block text-sm font-semibold text-dark mb-2">Vai trò</label>
+              <input type="text" value="Quản trị viên" disabled
+                class="w-full px-4 py-3 rounded-xl border border-gray-200 bg-gray-50 text-gray-500 cursor-not-allowed">
+            </div>
+          </div>
+          <div class="mt-6 flex gap-3">
+            <button onclick="saveProfile()"
+              class="px-6 py-3 bg-brand text-white rounded-xl font-bold hover:bg-brandDark transition-all duration-200 hover:scale-105 active:scale-95">
+              <i class="fas fa-save mr-2"></i>Lưu thay đổi
+            </button>
+            <button onclick="resetProfile()"
+              class="px-6 py-3 bg-gray-100 text-dark rounded-xl font-semibold hover:bg-gray-200 transition-all duration-200 hover:scale-105 active:scale-95">Hủy</button>
+          </div>
+        </div>
+
+        <!-- Password Change -->
+        <div class="card">
+          <h3 class="text-xl font-bold text-dark mb-6 flex items-center gap-2">
+            <i class="fas fa-lock text-brand"></i> Đổi mật khẩu
+          </h3>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <div class="md:col-span-2">
+              <label class="block text-sm font-semibold text-dark mb-2">Mật khẩu hiện tại</label>
+              <input type="password" id="currentPassword" placeholder="Nhập mật khẩu hiện tại"
+                class="w-full px-4 py-3 rounded-xl border border-gray-200 focus:border-brand focus:outline-none focus:ring-2 focus:ring-brand/20">
+            </div>
+            <div>
+              <label class="block text-sm font-semibold text-dark mb-2">Mật khẩu mới</label>
+              <input type="password" id="newPassword" placeholder="Nhập mật khẩu mới"
+                class="w-full px-4 py-3 rounded-xl border border-gray-200 focus:border-brand focus:outline-none focus:ring-2 focus:ring-brand/20">
+            </div>
+            <div>
+              <label class="block text-sm font-semibold text-dark mb-2">Xác nhận mật khẩu</label>
+              <input type="password" id="confirmPassword" placeholder="Nhập lại mật khẩu mới"
+                class="w-full px-4 py-3 rounded-xl border border-gray-200 focus:border-brand focus:outline-none focus:ring-2 focus:ring-brand/20">
+            </div>
+          </div>
+          <button onclick="changePassword()"
+            class="mt-6 px-6 py-3 bg-brand text-white rounded-xl font-bold hover:bg-brandDark transition-all duration-200 hover:scale-105 active:scale-95">
+            <i class="fas fa-key mr-2"></i>Đổi mật khẩu
+          </button>
+        </div>
+
+        <!-- System Settings -->
+        <div class="card">
+          <h3 class="text-xl font-bold text-dark mb-6 flex items-center gap-2">
+            <i class="fas fa-cog text-brand"></i> Cài đặt hệ thống
+          </h3>
+          <div class="space-y-4">
+            <div class="flex items-center justify-between p-4 bg-cream/50 rounded-xl hover:bg-cream transition">
+              <div>
+                <p class="font-semibold text-dark">Thông báo Email</p>
+                <p class="text-sm text-gray-500">Nhận thông báo qua email</p>
+              </div>
+              <label class="relative inline-flex items-center cursor-pointer">
+                <input type="checkbox" id="emailNotification" checked class="sr-only peer"
+                  onchange="toggleSetting('emailNotification')">
+                <div
+                  class="w-11 h-6 bg-gray-200 peer-focus:outline-none peer-focus:ring-4 peer-focus:ring-brand/20 rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-brand">
+                </div>
+              </label>
+            </div>
+
+            <div class="flex items-center justify-between p-4 bg-cream/50 rounded-xl hover:bg-cream transition">
+              <div>
+                <p class="font-semibold text-dark">Thông báo SMS</p>
+                <p class="text-sm text-gray-500">Nhận thông báo qua tin nhắn</p>
+              </div>
+              <label class="relative inline-flex items-center cursor-pointer">
+                <input type="checkbox" id="smsNotification" checked class="sr-only peer"
+                  onchange="toggleSetting('smsNotification')">
+                <div
+                  class="w-11 h-6 bg-gray-200 peer-focus:outline-none peer-focus:ring-4 peer-focus:ring-brand/20 rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-brand">
+                </div>
+              </label>
+            </div>
+
+            <div class="flex items-center justify-between p-4 bg-cream/50 rounded-xl hover:bg-cream transition">
+              <div>
+                <p class="font-semibold text-dark">Xác nhận tự động</p>
+                <p class="text-sm text-gray-500">Tự động xác nhận lịch hẹn</p>
+              </div>
+              <label class="relative inline-flex items-center cursor-pointer">
+                <input type="checkbox" id="autoConfirm" class="sr-only peer" onchange="toggleSetting('autoConfirm')">
+                <div
+                  class="w-11 h-6 bg-gray-200 peer-focus:outline-none peer-focus:ring-4 peer-focus:ring-brand/20 rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-brand">
+                </div>
+              </label>
+            </div>
+
+            <div class="flex items-center justify-between p-4 bg-cream/50 rounded-xl hover:bg-cream transition">
+              <div>
+                <p class="font-semibold text-dark">Chế độ bảo trì</p>
+                <p class="text-sm text-gray-500">Tạm ngưng nhận lịch hẹn mới</p>
+              </div>
+              <label class="relative inline-flex items-center cursor-pointer">
+                <input type="checkbox" id="maintenanceMode" class="sr-only peer"
+                  onchange="toggleSetting('maintenanceMode')">
+                <div
+                  class="w-11 h-6 bg-gray-200 peer-focus:outline-none peer-focus:ring-4 peer-focus:ring-brand/20 rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-brand">
+                </div>
+              </label>
+            </div>
+          </div>
+        </div>
+
+        <!-- Appearance -->
+        <div class="card">
+          <h3 class="text-xl font-bold text-dark mb-6 flex items-center gap-2">
+            <i class="fas fa-palette text-brand"></i> Giao diện
+          </h3>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <div>
+              <label class="block text-sm font-semibold text-dark mb-2">Ngôn ngữ</label>
+              <select id="language"
+                class="w-full px-4 py-3 rounded-xl border border-gray-200 focus:border-brand focus:outline-none focus:ring-2 focus:ring-brand/20">
+                <option value="vi">Tiếng Việt</option>
+                <option value="en">English</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-sm font-semibold text-dark mb-2">Múi giờ</label>
+              <select id="timezone"
+                class="w-full px-4 py-3 rounded-xl border border-gray-200 focus:border-brand focus:outline-none focus:ring-2 focus:ring-brand/20">
+                <option value="GMT+7">GMT+7 (Việt Nam)</option>
+                <option value="GMT+8">GMT+8 (Singapore)</option>
+                <option value="GMT+9">GMT+9 (Nhật Bản)</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <!-- Danger Zone -->
+        <div class="bg-red-50 border-2 border-red-200 rounded-2xl p-6">
+          <h3 class="text-xl font-bold text-red-600 mb-4 flex items-center gap-2">
+            <i class="fas fa-exclamation-triangle"></i> Vùng nguy hiểm
+          </h3>
+          <p class="text-sm text-gray-600 mb-4">Các hành động dưới đây không thể hoàn tác. Vui lòng thận trọng!</p>
+          <div class="flex flex-wrap gap-3">
+            <button onclick="clearCache()"
+              class="px-4 py-2 bg-yellow-100 text-yellow-700 rounded-xl font-semibold hover:bg-yellow-200 transition-all duration-200 hover:scale-105 active:scale-95">
+              <i class="fas fa-trash mr-2"></i>Xóa Cache
+            </button>
+            <button onclick="exportData()"
+              class="px-4 py-2 bg-blue-100 text-blue-700 rounded-xl font-semibold hover:bg-blue-200 transition-all duration-200 hover:scale-105 active:scale-95">
+              <i class="fas fa-download mr-2"></i>Xuất dữ liệu
+            </button>
+            <button onclick="resetSystem()"
+              class="px-4 py-2 bg-red-100 text-red-700 rounded-xl font-semibold hover:bg-red-200 transition-all duration-200 hover:scale-105 active:scale-95">
+              <i class="fas fa-redo mr-2"></i>Đặt lại hệ thống
+            </button>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <!-- Link với partner-settings.js-->
+  <script src="js/partner-settings.js"></script>
+  <!-- Link với notifications.js -->
+  <script src="js/notifications.js"></script>
+  <script>
+  function toggleSidebar() {
+    document.getElementById("sidebar").classList.toggle("-translate-x-full");
+    document.getElementById("sidebarOverlay").classList.toggle("hidden");
+  }
+  </script>
+
+
+</body>
+
+</html>

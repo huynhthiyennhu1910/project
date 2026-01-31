@@ -1,0 +1,657 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Khuyến mãi - PawJoy Admin</title>
+  <link rel="icon" type="image/png" href="../assets/images/logo/logo_color.png" />
+  <link rel="apple-touch-icon" href="../assets/images/logo/logo_color.png" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+  <link
+    href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="styles/Admin-vouchers.css">
+</head>
+
+<body class="font-sans text-dark bg-cream">
+    <!-- SIDEBAR OVERLAY (MOBILE) -->
+  <div id="sidebarOverlay"
+    onclick="toggleSidebar()"
+    class="fixed inset-0 bg-black/50 z-30 hidden lg:hidden"></div>
+
+  <!-- SIDEBAR -->
+  <aside id="sidebar"
+  class="fixed left-0 top-0 h-screen bg-white shadow-lg w-64 z-40
+         transform -translate-x-full lg:translate-x-0
+         transition-transform duration-300">
+
+    <div class="flex flex-col h-full">
+      <div class="h-20 flex items-center px-6 border-b border-gray-100">
+        <a href="Admin-dashboard.html" class="flex items-center group">
+            <img 
+                src="../assets/images/logo/logo_color.png" 
+                alt="PawJoy Logo" 
+                class="h-16 md:auto w-auto object-contain transition-transform duration-300 group-hover:scale-105"
+                onerror="this.src='../assets/images/logo/logo_color.png'"
+            />
+        </a>
+      </div>
+      <!-- MENU TRÊN THANH SIDEBAR -->
+      <nav class="flex-1 overflow-y-auto py-6 px-4">
+        <div class="space-y-1">
+          <a href="Admin-dashboard.html"
+            class="flex items-center gap-3 px-4 py-3 rounded-xl text-gray-600 hover:bg-gray-50 hover:text-brand transition">
+            <i class="fas fa-chart-line"></i><span>Dashboard</span>
+          </a>
+          <a href="Admin-orders.html"
+            class="flex items-center gap-3 px-4 py-3 rounded-xl text-gray-600 hover:bg-gray-50 hover:text-brand transition">
+            <i class="fas fa-calendar-check"></i><span>Đơn đặt lịch</span>
+          </a>
+          <a href="Admin-partners.html"
+            class="flex items-center gap-3 px-4 py-3 rounded-xl text-gray-600 hover:bg-gray-50 hover:text-brand transition">
+            <i class="fas fa-store"></i><span>Đối tác</span>
+          </a>
+          <a href="Admin-customers.html"
+            class="flex items-center gap-3 px-4 py-3 rounded-xl text-gray-600 hover:bg-gray-50 hover:text-brand transition">
+            <i class="fas fa-users"></i><span>Khách hàng</span>
+          </a>
+          <a href="Admin-finance.html"
+            class="flex items-center gap-3 px-4 py-3 rounded-xl text-gray-600 hover:bg-gray-50 hover:text-brand transition">
+            <i class="fas fa-wallet"></i><span>Tài chính</span>
+          </a>
+          <a href="Admin-vouchers.html"
+            class="flex items-center gap-3 px-4 py-3 rounded-xl bg-gradient-to-r from-brand/10 to-brand/5 text-brand font-semibold">
+            <i class="fas fa-ticket"></i><span>Khuyến mãi</span>
+          </a>
+          <a href="Admin-settings.html"
+            class="flex items-center gap-3 px-4 py-3 rounded-xl text-gray-600 hover:bg-gray-50 hover:text-brand transition">
+            <i class="fas fa-cog"></i><span>Cài đặt</span>
+          </a>
+        </div>
+      </nav>
+      <!-- USER PROFILE SECTION -->
+      <div class="border-t border-gray-100 p-4">
+        <div class="flex items-center gap-3">
+          <div
+            class="w-10 h-10 rounded-full bg-gradient-to-tr from-brand to-brandDark text-white flex items-center justify-center font-bold">
+            A</div>
+          <div>
+            <p class="font-semibold text-dark text-sm">Trần Thị Minh Anh</p>
+            <p class="text-xs text-gray-500">anhtran.31231023215@...</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </aside>
+
+  <!-- MAIN -->
+  <div class="ml-0 lg:ml-64">
+    <header class="sticky top-0 z-30 bg-white/80 backdrop-blur-md border-b border-gray-100 shadow-sm">
+      <div class="h-20 px-6 flex items-center justify-between">
+
+        <!-- NÚT MỞ SIDEBAR (MOBILE) -->
+        <button onclick="toggleSidebar()"
+          class="lg:hidden w-10 h-10 rounded-xl hover:bg-gray-100 flex items-center justify-center">
+          <i class="fas fa-bars text-xl"></i>
+        </button>
+
+        <div>
+          <h2 class="text-xl font-bold text-dark">Khuyến mãi</h2>
+          <p class="text-sm text-gray-500">Quản lý mã giảm giá</p>
+        </div>
+        <div class="flex items-center gap-4">
+          <div class="relative">
+            <button onclick="toggleNotifications()" class="relative w-10 h-10 flex items-center justify-center rounded-full hover:bg-brand/10 transition">
+            <i class="far fa-bell text-dark text-lg"></i>
+              <span id="notificationBadge" class="absolute top-1 right-1 min-w-[18px] h-[18px] bg-red-500 rounded-full text-white text-xs font-bold flex items-center justify-center px-1"></span>
+            </button>
+            
+            <!-- Notifications Dropdown -->
+            <div id="notificationsDropdown" class="hidden absolute right-0 mt-2 w-96 bg-white rounded-2xl shadow-2xl border border-gray-100 z-50 max-h-[600px] overflow-hidden flex flex-col">
+              <div class="sticky top-0 bg-white border-b border-gray-100 px-6 py-4 flex items-center justify-between">
+                <h3 class="text-lg font-bold text-dark">Thông báo</h3>
+                <div class="flex items-center gap-2">
+                  <button id="markAllReadBtn" onclick="markAllAsRead()" class="text-xs text-brand hover:underline font-semibold">
+                    Đánh dấu tất cả đã đọc
+                  </button>
+                  <button onclick="toggleNotifications()" class="w-8 h-8 rounded-full hover:bg-gray-100 transition flex items-center justify-center">
+                    <i class="fas fa-times text-gray-600 text-sm"></i>
+          </button>
+                </div>
+              </div>
+              <div id="notificationsList" class="overflow-y-auto flex-1">
+                <!-- Notifications will be rendered here -->
+              </div>
+              <div class="border-t border-gray-100 px-6 py-3 bg-gray-50">
+                <a href="#" class="text-sm text-brand font-semibold hover:underline text-center block">Xem tất cả thông báo</a>
+              </div>
+            </div>
+          </div>
+          <div
+            class="w-10 h-10 rounded-full bg-gradient-to-tr from-brand to-brandDark text-white flex items-center justify-center font-bold">
+            A</div>
+        </div>
+      </div>
+    </header>
+
+    <main class="p-6">
+      <div class="space-y-6">
+
+        <div class="flex items-center justify-between">
+          <div>
+            <h1 class="text-3xl font-serif font-bold text-dark mb-2">Quản lý khuyến mãi</h1>
+            <p class="text-gray-500">Tạo và quản lý mã giảm giá, voucher</p>
+          </div>
+          <button onclick="showCreateModal()"
+            class="px-6 py-2.5 rounded-full bg-brand text-white text-sm font-bold shadow-lg hover:bg-brandDark">
+            <i class="fas fa-plus mr-2"></i>Tạo mã giảm giá
+          </button>
+        </div>
+
+        <!-- Stats -->
+        <div class="grid grid-cols-1 md:grid-cols-4 gap-6">
+          <button onclick="filterByStats('all')" class="card hover:shadow-xl transition-all transform hover:scale-105 cursor-pointer text-left">
+            <div class="flex items-center justify-between">
+              <div>
+                <p class="text-gray-600 text-sm mb-2">Tổng mã khuyến mãi</p>
+                <p class="text-3xl font-bold text-dark" id="statTotal">6</p>
+              </div>
+              <div
+                class="w-14 h-14 rounded-2xl bg-gradient-to-br from-brand to-brandDark flex items-center justify-center text-white text-xl shadow-lg">
+                <i class="fas fa-ticket"></i>
+              </div>
+            </div>
+          </button>
+          <button onclick="filterByStats('active')" class="card hover:shadow-xl transition-all transform hover:scale-105 cursor-pointer text-left">
+            <div class="flex items-center justify-between">
+              <div>
+                <p class="text-gray-600 text-sm mb-2">Đang hoạt động</p>
+                <p class="text-3xl font-bold text-dark" id="statActive">4</p>
+              </div>
+              <div
+                class="w-14 h-14 rounded-2xl bg-gradient-to-br from-amber-600 to-amber-700 flex items-center justify-center text-white text-xl shadow-lg">
+                <i class="fas fa-check-circle"></i>
+              </div>
+            </div>
+          </button>
+          <button onclick="filterByStats('scheduled')" class="card hover:shadow-xl transition-all transform hover:scale-105 cursor-pointer text-left">
+            <div class="flex items-center justify-between">
+              <div>
+                <p class="text-gray-600 text-sm mb-2">Sắp diễn ra</p>
+                <p class="text-3xl font-bold text-dark" id="statScheduled">1</p>
+              </div>
+              <div
+                class="w-14 h-14 rounded-2xl bg-gradient-to-br from-stone-500 to-stone-600 flex items-center justify-center text-white text-xl shadow-lg">
+                <i class="fas fa-clock"></i>
+              </div>
+            </div>
+          </button>
+          <div class="card">
+            <div class="flex items-center justify-between">
+              <div>
+                <p class="text-gray-600 text-sm mb-2">Tổng lượt sử dụng</p>
+                <p class="text-3xl font-bold text-dark" id="statUsage">1,129</p>
+              </div>
+              <div
+                class="w-14 h-14 rounded-2xl bg-gradient-to-br from-orange-500 to-orange-600 flex items-center justify-center text-white text-xl shadow-lg">
+                <i class="fas fa-chart-line"></i>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Filter Bar -->
+        <div class="card mb-6">
+          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-3">
+            <input type="text" id="voucherSearch" placeholder="Tìm kiếm mã voucher..."
+              class="px-4 py-2.5 rounded-xl border border-gray-200 focus:border-brand outline-none text-sm">
+            <select id="voucherTypeFilter" class="px-4 py-2.5 rounded-xl border border-gray-200 focus:border-brand outline-none text-sm">
+              <option value="">Tất cả loại voucher</option>
+              <option value="pawjoy">PawJoy Voucher</option>
+              <option value="shop">Shop Voucher</option>
+            </select>
+            <select id="voucherStatusFilter" class="px-4 py-2.5 rounded-xl border border-gray-200 focus:border-brand outline-none text-sm">
+              <option value="">Tất cả trạng thái</option>
+              <option value="active">Đang hoạt động</option>
+              <option value="expired">Đã hết hạn</option>
+              <option value="scheduled">Sắp diễn ra</option>
+            </select>
+            <button onclick="resetVoucherFilters()" class="px-4 py-2.5 rounded-xl border border-gray-200 text-gray-600 hover:bg-gray-50 font-semibold transition flex items-center justify-center gap-2 text-sm">
+              <i class="fas fa-redo text-xs"></i>
+              <span>Đặt lại</span>
+              </button>
+            <button onclick="applyVoucherFilters()" class="px-6 py-2.5 rounded-xl bg-brand text-white font-semibold hover:bg-brandDark transition shadow-lg text-sm">
+              <i class="fas fa-filter mr-2"></i>Áp dụng
+              </button>
+            </div>
+          </div>
+
+        <!-- Vouchers Grid -->
+        <div id="vouchersGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          <!-- Vouchers will be rendered dynamically by JavaScript -->
+
+        </div>
+
+      </div>
+    </main>
+  </div>
+
+  <!-- Modal: Create Voucher (Tạo voucher) -->
+  <div id="createModal" class="fixed inset-0 bg-black/50 hidden items-center justify-center z-50 p-4">
+    <div class="bg-white rounded-2xl max-w-3xl w-full max-h-[90vh] overflow-y-auto">
+      <div class="sticky top-0 bg-white border-b border-gray-100 px-6 py-4 flex items-center justify-between">
+        <h3 class="text-2xl font-bold text-dark">Tạo mã giảm giá mới</h3>
+        <button onclick="hideCreateModal()"
+          class="w-10 h-10 rounded-full hover:bg-gray-100 transition flex items-center justify-center">
+          <i class="fas fa-times text-gray-600"></i>
+        </button>
+      </div>
+
+      <div class="p-6 space-y-6">
+        <!-- Voucher Type Selection (Chọn loại Voucher)-->
+        <div class="card bg-cream space-y-4">
+          <h4 class="font-bold text-dark flex items-center gap-2">
+            <i class="fas fa-tag text-brand"></i>
+            Loại Voucher
+          </h4>
+          <div class="grid grid-cols-2 gap-4">
+            <button onclick="selectVoucherType('pawjoy')" id="btnPawJoyType"
+              class="p-4 rounded-xl border-2 border-gray-200 hover:border-brand transition text-left voucher-type-btn">
+              <div class="flex items-center gap-3">
+                <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-brand to-brandDark flex items-center justify-center text-white">
+                  <i class="fas fa-paw text-xl"></i>
+                </div>
+                <div>
+                  <p class="font-bold text-dark">PawJoy Voucher</p>
+                  <p class="text-sm text-gray-600">Áp dụng toàn sàn</p>
+                </div>
+              </div>
+            </button>
+            <button onclick="selectVoucherType('shop')" id="btnShopType"
+              class="p-4 rounded-xl border-2 border-gray-200 hover:border-green-500 transition text-left voucher-type-btn">
+              <div class="flex items-center gap-3">
+                <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-green-500 to-green-600 flex items-center justify-center text-white">
+                  <i class="fas fa-store text-xl"></i>
+                </div>
+                <div>
+                  <p class="font-bold text-dark">Shop Voucher</p>
+                  <p class="text-sm text-gray-600">Áp dụng cho shop cụ thể</p>
+                </div>
+              </div>
+            </button>
+          </div>
+          <input type="hidden" id="voucherTypeInput" value="">
+        </div>
+
+        <!-- Basic Info (Thông tin cơ bản của voucher)-->
+        <div class="card bg-cream space-y-4">
+          <h4 class="font-bold text-dark flex items-center gap-2">
+            <i class="fas fa-info-circle text-brand"></i>
+            Thông tin cơ bản
+          </h4>
+          <div class="grid grid-cols-2 gap-4">
+            <div class="col-span-2">
+              <label class="block text-sm font-semibold text-gray-700 mb-2">Tên chương trình</label>
+              <input type="text" id="voucherName" placeholder="VD: Khuyến mãi mùa hè"
+                class="w-full px-4 py-3 rounded-xl border border-gray-200 focus:border-brand focus:outline-none">
+            </div>
+            <div>
+              <label class="block text-sm font-semibold text-gray-700 mb-2">Mã giảm giá</label>
+              <input type="text" id="voucherCode" placeholder="VD: SUMMER2025"
+                class="w-full px-4 py-3 rounded-xl border border-gray-200 focus:border-brand focus:outline-none uppercase">
+            </div>
+            <div>
+              <label class="block text-sm font-semibold text-gray-700 mb-2">Loại giảm giá</label>
+              <select id="discountType" class="w-full px-4 py-3 rounded-xl border border-gray-200 focus:border-brand focus:outline-none">
+                <option value="percentage">Giảm theo phần trăm (%)</option>
+                <option value="fixed">Giảm số tiền cố định</option>
+              </select>
+            </div>
+            <div id="shopSelectContainer" class="col-span-2 hidden">
+              <label class="block text-sm font-semibold text-gray-700 mb-2">Phát hành bởi Shop</label>
+              <select id="voucherShop" class="w-full px-4 py-3 rounded-xl border border-gray-200 focus:border-brand focus:outline-none">
+                <option value="">Chọn shop</option>
+                <option value="Pet Wow">Pet Wow</option>
+                <option value="2VET">2VET</option>
+                <option value="PAO PET">PAO PET</option>
+                <option value="Tiệm nhà Sâu">Tiệm nhà Sâu</option>
+                <option value="Lumi Pet Shop">Lumi Pet Shop</option>
+                <option value="GẤU SPA THÚ CƯNG">GẤU SPA THÚ CƯNG</option>
+                <option value="PetGrocer">PetGrocer</option>
+              </select>
+            </div>
+            <div id="pawjoyShopsContainer" class="col-span-2 hidden">
+              <label class="block text-sm font-semibold text-gray-700 mb-2">Áp dụng cho</label>
+              <select id="pawjoyShops" multiple
+                class="w-full px-4 py-3 rounded-xl border border-gray-200 focus:border-brand focus:outline-none" size="4">
+                <option value="all">Toàn sàn</option>
+                <option value="Pet Wow">Pet Wow</option>
+                <option value="2VET">2VET</option>
+                <option value="PAO PET">PAO PET</option>
+                <option value="Tiệm nhà Sâu">Tiệm nhà Sâu</option>
+                <option value="Lumi Pet Shop">Lumi Pet Shop</option>
+              </select>
+              <p class="text-xs text-gray-500 mt-1">Giữ Ctrl/Cmd để chọn nhiều shop</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Discount Value (Giá trị giảm giá)-->
+        <div class="card bg-cream space-y-4">
+          <h4 class="font-bold text-dark flex items-center gap-2">
+            <i class="fas fa-percentage text-brand"></i>
+            Giá trị giảm
+          </h4>
+          <div class="grid grid-cols-3 gap-4">
+            <div>
+              <label class="block text-sm font-semibold text-gray-700 mb-2">Giá trị giảm</label>
+              <input type="number" placeholder="20"
+                class="w-full px-4 py-3 rounded-xl border border-gray-200 focus:border-brand focus:outline-none">
+            </div>
+            <div>
+              <label class="block text-sm font-semibold text-gray-700 mb-2">Giảm tối đa</label>
+              <input type="number" placeholder="100000"
+                class="w-full px-4 py-3 rounded-xl border border-gray-200 focus:border-brand focus:outline-none">
+            </div>
+            <div>
+              <label class="block text-sm font-semibold text-gray-700 mb-2">Đơn tối thiểu</label>
+              <input type="number" placeholder="200000"
+                class="w-full px-4 py-3 rounded-xl border border-gray-200 focus:border-brand focus:outline-none">
+            </div>
+          </div>
+        </div>
+
+        <!-- Usage Limit (Giới hạn sử dụng) -->
+        <div class="card bg-cream space-y-4">
+          <h4 class="font-bold text-dark flex items-center gap-2">
+            <i class="fas fa-users text-brand"></i>
+            Giới hạn sử dụng
+          </h4>
+          <div class="grid grid-cols-2 gap-4">
+            <div>
+              <label class="block text-sm font-semibold text-gray-700 mb-2">Số lượng mã</label>
+              <input type="number" placeholder="1000"
+                class="w-full px-4 py-3 rounded-xl border border-gray-200 focus:border-brand focus:outline-none">
+            </div>
+            <div>
+              <label class="block text-sm font-semibold text-gray-700 mb-2">Số lần dùng/khách</label>
+              <input type="number" placeholder="1"
+                class="w-full px-4 py-3 rounded-xl border border-gray-200 focus:border-brand focus:outline-none">
+            </div>
+            <div>
+              <label class="block text-sm font-semibold text-gray-700 mb-2">Ngày bắt đầu</label>
+              <input type="date"
+                class="w-full px-4 py-3 rounded-xl border border-gray-200 focus:border-brand focus:outline-none">
+            </div>
+            <div>
+              <label class="block text-sm font-semibold text-gray-700 mb-2">Ngày kết thúc</label>
+              <input type="date"
+                class="w-full px-4 py-3 rounded-xl border border-gray-200 focus:border-brand focus:outline-none">
+            </div>
+          </div>
+        </div>
+
+        <!-- Conditions (Điều kiện áp dụng voucher)-->
+        <div class="card bg-cream space-y-4">
+          <h4 class="font-bold text-dark flex items-center gap-2">
+            <i class="fas fa-list-check text-brand"></i>
+            Điều kiện áp dụng
+          </h4>
+          <div>
+            <label class="block text-sm font-semibold text-gray-700 mb-2">Dịch vụ áp dụng</label>
+            <select multiple
+              class="w-full px-4 py-3 rounded-xl border border-gray-200 focus:border-brand focus:outline-none" size="4">
+              <option>Tất cả dịch vụ</option>
+              <option>Spa</option>
+              <option>Thăm khám</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-sm font-semibold text-gray-700 mb-2">Ghi chú điều kiện</label>
+            <textarea rows="3" placeholder="VD: Áp dụng cho khách hàng mới đăng ký"
+              class="w-full px-4 py-3 rounded-xl border border-gray-200 focus:border-brand focus:outline-none"></textarea>
+          </div>
+        </div>
+
+        <!-- Actions -->
+        <div class="flex gap-3">
+          <button onclick="hideCreateModal()"
+            class="btn-cancel flex-1 px-6 py-3 bg-gray-100 text-gray-700 rounded-xl font-semibold">
+            <i class="fas fa-times mr-2"></i>Hủy
+          </button>
+          <button onclick="createVoucher()" class="flex-1 px-6 py-3 bg-brand text-white rounded-xl font-bold hover:bg-brandDark transition">
+            <i class="fas fa-plus mr-2"></i>Tạo mã
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal: Detail Voucher -->
+  <div id="detailModal" class="fixed inset-0 bg-black/50 hidden items-center justify-center z-50 p-4">
+    <div class="bg-white rounded-2xl max-w-3xl w-full max-h-[90vh] overflow-y-auto">
+      <div class="sticky top-0 bg-white border-b border-gray-100 px-6 py-4 flex items-center justify-between">
+        <h3 class="text-2xl font-bold text-dark">Chi tiết mã giảm giá</h3>
+        <button onclick="hideDetailModal()"
+          class="w-10 h-10 rounded-full hover:bg-gray-100 transition flex items-center justify-center">
+          <i class="fas fa-times text-gray-600"></i>
+        </button>
+      </div>
+
+      <div class="p-6 space-y-6" id="detailContent">
+        <!-- Content will be inserted by JavaScript -->
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal: Edit Voucher -->
+  <div id="editModal" class="fixed inset-0 bg-black/50 hidden items-center justify-center z-50 p-4">
+    <div class="bg-white rounded-2xl max-w-3xl w-full max-h-[90vh] overflow-y-auto">
+      <div class="sticky top-0 bg-white border-b border-gray-100 px-6 py-4 flex items-center justify-between">
+        <h3 class="text-2xl font-bold text-dark">Chỉnh sửa mã giảm giá</h3>
+        <button onclick="hideEditModal()"
+          class="w-10 h-10 rounded-full hover:bg-gray-100 transition flex items-center justify-center">
+          <i class="fas fa-times text-gray-600"></i>
+        </button>
+      </div>
+
+      <div class="p-6 space-y-6">
+        <!-- Voucher Type (Read-only) -->
+        <div class="card bg-cream space-y-4">
+          <h4 class="font-bold text-dark flex items-center gap-2">
+            <i class="fas fa-tag text-brand"></i>
+            Loại Voucher
+          </h4>
+          <div class="p-4 rounded-xl border-2 border-gray-200 bg-white">
+            <p class="font-semibold text-dark" id="editVoucherTypeDisplay">PawJoy Voucher</p>
+            <p class="text-sm text-gray-600">Loại voucher không thể thay đổi</p>
+          </div>
+          <input type="hidden" id="editVoucherTypeInput" value="">
+          <input type="hidden" id="editVoucherId" value="">
+        </div>
+
+        <!-- Basic Info -->
+        <div class="card bg-cream space-y-4">
+          <h4 class="font-bold text-dark flex items-center gap-2">
+            <i class="fas fa-info-circle text-brand"></i>
+            Thông tin cơ bản
+          </h4>
+          <div class="grid grid-cols-2 gap-4">
+            <div class="col-span-2">
+              <label class="block text-sm font-semibold text-gray-700 mb-2">Tên chương trình</label>
+              <input type="text" id="editVoucherName" placeholder="VD: Khuyến mãi mùa hè"
+                class="w-full px-4 py-3 rounded-xl border border-gray-200 focus:border-brand focus:outline-none">
+            </div>
+            <div>
+              <label class="block text-sm font-semibold text-gray-700 mb-2">Mã giảm giá</label>
+              <input type="text" id="editVoucherCode" placeholder="VD: SUMMER2025"
+                class="w-full px-4 py-3 rounded-xl border border-gray-200 focus:border-brand focus:outline-none uppercase">
+            </div>
+            <div>
+              <label class="block text-sm font-semibold text-gray-700 mb-2">Loại giảm giá</label>
+              <select id="editDiscountType" class="w-full px-4 py-3 rounded-xl border border-gray-200 focus:border-brand focus:outline-none">
+                <option value="percentage">Giảm theo phần trăm (%)</option>
+                <option value="fixed">Giảm số tiền cố định</option>
+              </select>
+            </div>
+            <div id="editShopSelectContainer" class="col-span-2 hidden">
+              <label class="block text-sm font-semibold text-gray-700 mb-2">Phát hành bởi Shop</label>
+              <select id="editVoucherShop" class="w-full px-4 py-3 rounded-xl border border-gray-200 focus:border-brand focus:outline-none">
+                <option value="">Chọn shop</option>
+                <option value="Pet Wow">Pet Wow</option>
+                <option value="2VET">2VET</option>
+                <option value="PAO PET">PAO PET</option>
+                <option value="Tiệm nhà Sâu">Tiệm nhà Sâu</option>
+                <option value="Lumi Pet Shop">Lumi Pet Shop</option>
+                <option value="GẤU SPA THÚ CƯNG">GẤU SPA THÚ CƯNG</option>
+                <option value="PetGrocer">PetGrocer</option>
+              </select>
+            </div>
+            <div id="editPawjoyShopsContainer" class="col-span-2 hidden">
+              <label class="block text-sm font-semibold text-gray-700 mb-2">Áp dụng cho</label>
+              <select id="editPawjoyShops" multiple
+                class="w-full px-4 py-3 rounded-xl border border-gray-200 focus:border-brand focus:outline-none" size="4">
+                <option value="all">Toàn sàn</option>
+                <option value="Pet Wow">Pet Wow</option>
+                <option value="2VET">2VET</option>
+                <option value="PAO PET">PAO PET</option>
+                <option value="Tiệm nhà Sâu">Tiệm nhà Sâu</option>
+                <option value="Lumi Pet Shop">Lumi Pet Shop</option>
+              </select>
+              <p class="text-xs text-gray-500 mt-1">Giữ Ctrl/Cmd để chọn nhiều shop</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Discount Value -->
+        <div class="card bg-cream space-y-4">
+          <h4 class="font-bold text-dark flex items-center gap-2">
+            <i class="fas fa-percentage text-brand"></i>
+            Giá trị giảm
+          </h4>
+          <div class="grid grid-cols-3 gap-4">
+            <div>
+              <label class="block text-sm font-semibold text-gray-700 mb-2">Giá trị giảm</label>
+              <input type="text" id="editDiscountValue" placeholder="20% hoặc 50K"
+                class="w-full px-4 py-3 rounded-xl border border-gray-200 focus:border-brand focus:outline-none">
+            </div>
+            <div>
+              <label class="block text-sm font-semibold text-gray-700 mb-2">Giảm tối đa</label>
+              <input type="text" id="editMaxDiscount" placeholder="100K"
+                class="w-full px-4 py-3 rounded-xl border border-gray-200 focus:border-brand focus:outline-none">
+            </div>
+            <div>
+              <label class="block text-sm font-semibold text-gray-700 mb-2">Đơn tối thiểu</label>
+              <input type="text" id="editMinOrder" placeholder="200K"
+                class="w-full px-4 py-3 rounded-xl border border-gray-200 focus:border-brand focus:outline-none">
+            </div>
+          </div>
+        </div>
+
+        <!-- Usage Limit -->
+        <div class="card bg-cream space-y-4">
+          <h4 class="font-bold text-dark flex items-center gap-2">
+            <i class="fas fa-users text-brand"></i>
+            Giới hạn sử dụng
+          </h4>
+          <div class="grid grid-cols-2 gap-4">
+            <div>
+              <label class="block text-sm font-semibold text-gray-700 mb-2">Số lượng mã</label>
+              <input type="number" id="editMaxUsage" placeholder="1000"
+                class="w-full px-4 py-3 rounded-xl border border-gray-200 focus:border-brand focus:outline-none">
+            </div>
+            <div>
+              <label class="block text-sm font-semibold text-gray-700 mb-2">Số lần dùng/khách</label>
+              <input type="number" id="editUsagePerCustomer" placeholder="1" value="1"
+                class="w-full px-4 py-3 rounded-xl border border-gray-200 focus:border-brand focus:outline-none">
+            </div>
+            <div>
+              <label class="block text-sm font-semibold text-gray-700 mb-2">Ngày bắt đầu</label>
+              <input type="date" id="editStartDate"
+                class="w-full px-4 py-3 rounded-xl border border-gray-200 focus:border-brand focus:outline-none">
+            </div>
+            <div>
+              <label class="block text-sm font-semibold text-gray-700 mb-2">Ngày kết thúc</label>
+              <input type="date" id="editEndDate"
+                class="w-full px-4 py-3 rounded-xl border border-gray-200 focus:border-brand focus:outline-none">
+            </div>
+          </div>
+        </div>
+
+        <!-- Conditions -->
+        <div class="card bg-cream space-y-4">
+          <h4 class="font-bold text-dark flex items-center gap-2">
+            <i class="fas fa-list-check text-brand"></i>
+            Điều kiện áp dụng
+          </h4>
+          <div>
+            <label class="block text-sm font-semibold text-gray-700 mb-2">Dịch vụ áp dụng</label>
+            <select id="editServices" multiple
+              class="w-full px-4 py-3 rounded-xl border border-gray-200 focus:border-brand focus:outline-none" size="4">
+              <option value="Tất cả dịch vụ">Tất cả dịch vụ</option>
+              <option value="Spa">Spa</option>
+              <option value="Thăm khám">Thăm khám</option>
+            </select>
+            <p class="text-xs text-gray-500 mt-1">Giữ Ctrl/Cmd để chọn nhiều dịch vụ</p>
+          </div>
+          <div>
+            <label class="block text-sm font-semibold text-gray-700 mb-2">Ghi chú điều kiện</label>
+            <textarea id="editConditions" rows="3" placeholder="VD: Áp dụng cho khách hàng mới đăng ký"
+              class="w-full px-4 py-3 rounded-xl border border-gray-200 focus:border-brand focus:outline-none"></textarea>
+          </div>
+        </div>
+
+        <!-- Actions -->
+        <div class="flex gap-3">
+          <button onclick="hideEditModal()"
+            class="btn-cancel flex-1 px-6 py-3 bg-gray-100 text-gray-700 rounded-xl font-semibold">
+            <i class="fas fa-times mr-2"></i>Hủy
+          </button>
+          <button onclick="saveVoucherChanges()" class="flex-1 px-6 py-3 bg-brand text-white rounded-xl font-bold hover:bg-brandDark transition">
+            <i class="fas fa-save mr-2"></i>Lưu thay đổi
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal: Delete Voucher Confirmation -->
+  <div id="deleteVoucherConfirmModal" class="fixed inset-0 bg-black/50 hidden items-center justify-center z-50 p-4">
+    <div class="bg-white rounded-2xl max-w-md w-full">
+      <div class="p-6">
+        <div class="flex items-center justify-center w-16 h-16 mx-auto mb-4 rounded-full bg-red-100">
+          <i class="fas fa-exclamation-triangle text-red-600 text-2xl"></i>
+        </div>
+        <h3 class="text-xl font-bold text-dark text-center mb-2">Xác nhận xóa voucher</h3>
+        <p class="text-gray-600 text-center mb-6" id="deleteVoucherMessage">
+          Bạn có chắc chắn muốn xóa voucher này? Hành động này không thể hoàn tác.
+        </p>
+        <div class="flex gap-3">
+          <button onclick="hideDeleteVoucherConfirm()" class="btn-cancel flex-1 px-6 py-3 bg-gray-100 text-gray-700 rounded-xl font-semibold">
+            Hủy
+          </button>
+          <button onclick="confirmDeleteVoucher()" class="flex-1 px-6 py-3 bg-red-600 text-white rounded-xl font-bold hover:bg-red-700 transition">
+            <i class="fas fa-trash mr-2"></i>Xóa
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="../assets/js/lib/alert-modal.js"></script>
+  <script src="../assets/js/lib/admin-alert-replace.js"></script>
+  <script src="js/Admin-notifications.js"></script>
+  <script src="js/Admin-vouchers.js"></script>
+  <script>
+  function toggleSidebar() {
+    document.getElementById("sidebar").classList.toggle("-translate-x-full");
+    document.getElementById("sidebarOverlay").classList.toggle("hidden");
+  }
+  </script>
+
+
+</body>
+
+</html>

@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Quản lý cửa hàng - PawJoy Partner</title>
+  <link rel="icon" type="image/png" href="../../assets/images/logo/logo_color.png" />
+  <link rel="apple-touch-icon" href="../../assets/images/logo/logo_color.png" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Font Awesome -->
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet" />
+
+  <!-- Google Fonts -->
+  <link
+    href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+            serif: ['"Playfair Display"', 'serif'],
+          },
+          colors: {
+            brand: "#D97706",
+            brandDark: "#92400E",
+            cream: "#FDFBF7",
+            dark: "#3F2212",
+          }
+        }
+      }
+    }
+  </script>
+</head>
+
+<body class="font-sans bg-cream text-dark">
+    <!-- SIDEBAR OVERLAY (MOBILE) -->
+  <div id="sidebarOverlay"
+    onclick="toggleSidebar()"
+    class="fixed inset-0 bg-black/50 z-30 hidden lg:hidden"></div>
+
+  <!-- SIDEBAR -->
+  <aside id="sidebar"
+  class="fixed left-0 top-0 h-screen bg-white shadow-lg w-64 z-40
+         transform -translate-x-full lg:translate-x-0
+         transition-transform duration-300">
+
+    <div class="flex flex-col h-full">
+
+      <!-- Logo -->
+      <div class="h-20 flex items-center px-6 border-b">
+        <a href="partner-dashboard.html" class="flex items-center gap-3 group">
+          <img 
+                src="./assets/images/logo/logo_color.png" 
+                alt="PawJoy Logo" 
+                class="h-16 md:auto w-auto object-contain transition-all duration-300 group-hover:scale-110 group-hover:rotate-2"
+                onerror="this.src='../../assets/images/logo/logo_color.png'"
+            />
+        </a>
+      </div>
+
+         <!-- Menu - Side bar -->
+      <nav class="flex-1 py-6 px-4 space-y-1">
+
+        <!-- Tổng quan - dashboard-->
+        <a href="partner-dashboard.html"
+      class="flex items-center gap-3 px-4 py-3 rounded-xl text-gray-600 hover:bg-gray-50 hover:text-brand transition-all duration-200 hover:translate-x-1 group">
+      <i class="fas fa-chart-pie transition-transform duration-200 group-hover:scale-110"></i>
+      <span>Tổng quan</span>
+    </a>
+
+        <!-- Quản lý cửa hàng -->
+    <a href="partner-shopmana.html"
+      class="flex items-center gap-3 px-4 py-3 rounded-xl bg-gradient-to-r from-brand/10 to-brand/5 text-brand font-semibold transition-all duration-200 hover:shadow-md group">
+      <i class="fas fa-store transition-transform duration-200 group-hover:scale-110 group-hover:rotate-12"></i>
+      <span>Quản lý cửa hàng</span>
+    </a>
+
+        <!-- Quản lý dịch vụ -->
+        <a href="partner-servicemana.html"
+         class="flex items-center gap-3 px-4 py-3 rounded-xl text-gray-600 hover:bg-gray-50 hover:text-brand transition-all duration-200 hover:translate-x-1 group">
+          <i class="fas fa-concierge-bell transition-transform duration-200 group-hover:scale-110"></i>
+          <span>Quản lý dịch vụ</span>
+        </a>
+
+      <!-- Quản lý lịch đặt -->
+        <a href="partner-ordersmana.html"
+          class="flex items-center gap-3 px-4 py-3 rounded-xl text-gray-600 hover:bg-gray-50 hover:text-brand transition-all duration-200 hover:translate-x-1 group">
+          <i class="fas fa-calendar-alt transition-transform duration-200 group-hover:scale-110"></i>
+          <span>Quản lý lịch đặt</span>
+        </a>
+
+      <!-- Quản lý tài chính -->
+        <a href="partner-financemana.html"
+          class="flex items-center gap-3 px-4 py-3 rounded-xl text-gray-600 hover:bg-gray-50 hover:text-brand transition-all duration-200 hover:translate-x-1 group">
+          <i class="fas fa-wallet transition-transform duration-200 group-hover:scale-110"></i>
+          <span>Quản lý tài chính</span>
+        </a>
+
+      <!-- Khuyến mãi -->
+        <a href="partner-vouchers.html"
+         class="flex items-center gap-3 px-4 py-3 rounded-xl text-gray-600 hover:bg-gray-50 hover:text-brand transition-all duration-200 hover:translate-x-1 group">
+          <i class="fas fa-tags transition-transform duration-200 group-hover:scale-110"></i>
+          <span>Khuyến mãi</span>
+        </a>
+
+        <!-- Giờ hoạt động-->
+        <a href="partner-time.html"
+         class="flex items-center gap-3 px-4 py-3 rounded-xl text-gray-600 hover:bg-gray-50 hover:text-brand transition-all duration-200 hover:translate-x-1 group">
+          <i class="fas fa-clock transition-transform duration-200 group-hover:scale-110"></i>
+          <span>Giờ hoạt động</span>
+        </a>
+
+         <!-- Hỗ trợ-->
+        <a href="partner-support.html"
+          class="flex items-center gap-3 px-4 py-3 rounded-xl text-gray-600 hover:bg-gray-50 hover:text-brand transition-all duration-200 hover:translate-x-1 group">
+          <i class="fas fa-headset transition-transform duration-200 group-hover:scale-110"></i>
+          <span>Hỗ trợ</span>
+        </a>
+        
+         <!-- Cài đặt-->
+        <a href="partner-settings.html"
+          class="flex items-center gap-3 px-4 py-3 rounded-xl text-gray-600 hover:bg-gray-50 hover:text-brand transition-all duration-200 hover:translate-x-1 group">
+          <i class="fas fa-cog transition-transform duration-200 group-hover:rotate-90"></i>
+          <span>Cài đặt</span>
+        </a>
+
+      </nav>
+
+
+      <!-- Logout -->
+      <div class="border-t p-4">
+        <a href="#"
+          class="flex items-center gap-3 px-4 py-3 rounded-xl text-red-600 hover:bg-red-50 font-semibold transition-all duration-200 hover:translate-x-1 group">
+          <i class="fas fa-sign-out-alt transition-transform duration-200 group-hover:scale-110"></i>
+          <span>Đăng xuất</span>
+        </a>
+      </div>
+
+      <!-- User -->
+      <div class="border-t border-gray-100 p-4">
+        <div class="flex items-center gap-3">
+          <div
+            class="w-10 h-10 rounded-full bg-gradient-to-tr from-brand to-brandDark text-white flex items-center justify-center font-bold">
+            A</div>
+      <div class="border-t p-4">
+        <p class="font-semibold text-sm">Trần Thị Minh Anh</p>
+        <p class="text-xs text-gray-500">anhtran.31231023215@...</p>
+      </div>
+
+    </div>
+  </aside>
+
+
+  <!-- MAIN CONTENT -->
+    <div class="ml-0 lg:ml-64">
+    <header class="sticky top-0 z-30 bg-white/80 backdrop-blur-md border-b border-gray-100 shadow-sm">
+      <div class="h-20 px-6 flex items-center justify-between">
+
+        <!-- NÚT MỞ SIDEBAR (MOBILE) -->
+        <button onclick="toggleSidebar()"
+          class="lg:hidden w-10 h-10 rounded-xl hover:bg-gray-100 flex items-center justify-center transition-all duration-200 hover:scale-110 active:scale-95">
+          <i class="fas fa-bars text-xl transition-transform duration-200 hover:rotate-90"></i>
+        </button>
+
+        <div>
+          <h2 class="text-xl font-bold text-dark">QUẢN LÝ CỬA HÀNG</h2>
+        </div>
+        <div class="flex items-center gap-4">
+          <div class="relative">
+            <button id="notificationBtn" onclick="toggleNotificationDropdown()" class="relative w-10 h-10 flex items-center justify-center rounded-full hover:bg-brand/10 transition-all duration-200 hover:scale-110 active:scale-95 group">
+              <i class="far fa-bell text-dark text-lg transition-transform duration-200 group-hover:animate-pulse"></i>
+              <span id="notificationBadge" class="absolute -top-1 -right-1 min-w-[18px] h-[18px] bg-red-500 rounded-full transition-transform duration-200 group-hover:scale-125 flex items-center justify-center text-white text-[10px] font-bold px-1 hidden"></span>
+            </button>
+            
+            <!-- Notification Dropdown -->
+            <div id="notificationDropdown" class="hidden absolute right-0 mt-2 w-80 bg-white rounded-2xl shadow-2xl border border-gray-100 z-50 overflow-hidden transform transition-all duration-300 opacity-0 scale-95">
+              <div class="px-4 py-3 border-b border-gray-100 bg-cream flex items-center justify-between">
+                <h3 class="font-bold text-dark">Thông báo</h3>
+                <button onclick="markAllAsRead()" class="text-sm text-brand hover:text-brandDark font-semibold transition-colors duration-200">
+                  Đánh dấu đã đọc tất cả
+                </button>
+              </div>
+              <div class="max-h-96 overflow-y-auto" id="notificationList">
+                <!-- Notifications will be inserted here -->
+              </div>
+              <div class="px-4 py-3 border-t border-gray-100 bg-cream text-center">
+                <button onclick="closeNotificationDropdown()" class="text-sm text-brand hover:text-brandDark font-semibold transition-colors duration-200">
+                  Đóng
+                </button>
+              </div>
+            </div>
+          </div>
+          <div
+            class="w-10 h-10 rounded-full bg-gradient-to-tr from-brand to-brandDark text-white flex items-center justify-center font-bold cursor-pointer transition-all duration-200 hover:scale-110 hover:shadow-lg active:scale-95">
+            A</div>
+        </div>
+      </div>
+    </header>
+
+    <main class="p-6">
+      <div class="space-y-6">
+
+    <!-- HEADER -->
+    <div class="flex justify-between items-center mb-8">
+      <div>
+        <h1 class="text-3xl font-serif font-bold">Cửa hàng</h1>
+        <p class="text-gray-500">Các thông tin hiển thị</p>
+      </div>
+      <button onclick="openModal()"
+        class="px-5 py-2 rounded-xl bg-brand text-white hover:bg-brandDark transition-all duration-200 hover:scale-105 hover:shadow-lg active:scale-95 flex items-center gap-2 group">
+        <i class="fas fa-edit transition-transform duration-200 group-hover:rotate-12"></i>Chỉnh sửa
+      </button>
+    </div>
+
+    <!-- STORE INFO -->
+    <div class="bg-white rounded-2xl shadow p-6 space-y-6 transition-all duration-300 hover:shadow-xl hover:scale-[1.01]">
+
+      <div class="flex gap-6">
+        <img src="assets/images/stores/logo_petwow.png"
+          class="w-40 h-40 object-cover rounded-xl transition-all duration-300 hover:scale-110 hover:shadow-lg hover:rotate-2 cursor-pointer" />
+
+        <div>
+          <h2 class="text-2xl font-bold transition-colors duration-200 hover:text-brand">Pet Wow</h2>
+          <select class="mt-2 px-4 py-2 border rounded-lg transition-all duration-200 hover:border-brand hover:shadow-md focus:outline-none focus:ring-2 focus:ring-brand focus:border-transparent cursor-pointer">
+            <option selected>Đang hoạt động</option>
+            <option>Tạm nghỉ</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-2 gap-6">
+        <p class="transition-colors duration-200 hover:text-brand"><strong>SĐT:</strong> 0969 692 424</p>
+        <p class="transition-colors duration-200 hover:text-brand"><strong>Email:</strong> vuongquoccho@gmail.com</p>
+        <p class="transition-colors duration-200 hover:text-brand"><strong>Website:</strong> <a href="https://petwow.vn" class="text-brand hover:text-brandDark transition-all duration-200 hover:underline inline-flex items-center gap-1 group">
+          petwow.vn
+          <i class="fas fa-external-link-alt text-xs opacity-0 group-hover:opacity-100 transition-opacity duration-200"></i>
+        </a></p>
+        <p class="transition-colors duration-200 hover:text-brand"><strong>Giờ hoạt động:</strong> 08:00 – 20:00 (Hoạt động cả tuần)</p>
+      </div>
+
+      <div>
+        <strong>Địa chỉ:</strong>
+        <p>294 Lê Quang Định, Phường 11, Bình Thạnh</p>
+        <a target="_blank"
+        href="https://google.com/maps/dir/10.3088128,105.7718272/294+Lê+Quang+Định,+Phường+11,+Bình+Thạnh,+Thành+phố+Hồ+Chí+Minh+700000"
+        class="inline-flex items-center gap-2 text-brand font-semibold hover:text-brandDark transition-all duration-200 hover:underline group">
+        <i class="fas fa-map-marked-alt transition-transform duration-200 group-hover:scale-110 group-hover:rotate-12"></i>
+        Xem đường đi
+      </a>
+      </div>
+
+      <p class="text-gray-600 leading-relaxed">
+        Pet Wow là một trong những spa thú cưng uy tín tại khu vực Bình Thạnh, chuyên cung cấp các dịch vụ chăm sóc và làm đẹp toàn diện cho thú cưng. Với đội ngũ nhân viên giàu kinh nghiệm và tận tâm, chúng tôi cam kết mang đến trải nghiệm tốt nhất cho cả bạn và thú cưng.
+        Chúng tôi cung cấp đầy đủ các dịch vụ từ tắm rửa, cắt tỉa, chăm sóc móng, vệ sinh tai đến nhuộm lông. Tất cả các sản phẩm sử dụng đều được lựa chọn kỹ lưỡng, an toàn cho sức khỏe của thú cưng. Không gian spa rộng rãi, sạch sẽ và được trang bị đầy đủ thiết bị hiện đại.
+        Pet Wow luôn đặt sự hài lòng của khách hàng và sức khỏe của thú cưng lên hàng đầu. Chúng tôi tin rằng mỗi chú thú cưng đều xứng đáng được chăm sóc một cách tốt nhất.
+      </p>
+    </div>
+  </main>
+
+  <!-- MODAL -->
+  <div id="editModal" class="fixed inset-0 bg-black/40 hidden items-center justify-center z-50 transition-opacity duration-300">
+    <div class="bg-white w-full max-w-2xl rounded-2xl p-6 relative transform transition-all duration-300 scale-95 opacity-0" id="modalContent">
+
+      <button onclick="closeModal()" class="absolute top-4 right-4 text-gray-400 hover:text-black transition-all duration-200 hover:scale-110 hover:rotate-90 active:scale-95 w-8 h-8 flex items-center justify-center rounded-full hover:bg-gray-100">
+        <i class="fas fa-times"></i>
+      </button>
+
+      <h2 class="text-2xl font-bold mb-4">Chỉnh sửa cửa hàng</h2>
+
+      <form class="space-y-4">
+        <input class="w-full border p-3 rounded-lg transition-all duration-200 hover:border-brand focus:outline-none focus:ring-2 focus:ring-brand focus:border-transparent hover:shadow-md" value="Pet Wow" />
+        <select class="w-full border p-3 rounded-lg transition-all duration-200 hover:border-brand focus:outline-none focus:ring-2 focus:ring-brand focus:border-transparent hover:shadow-md cursor-pointer">
+          <option>Đang hoạt động</option>
+          <option>Tạm nghỉ</option>
+        </select>
+        <input class="w-full border p-3 rounded-lg transition-all duration-200 hover:border-brand focus:outline-none focus:ring-2 focus:ring-brand focus:border-transparent hover:shadow-md" value="0969 692 424" />
+        <input class="w-full border p-3 rounded-lg transition-all duration-200 hover:border-brand focus:outline-none focus:ring-2 focus:ring-brand focus:border-transparent hover:shadow-md" value="vuongquoccho@gmail.com" />
+        <input class="w-full border p-3 rounded-lg transition-all duration-200 hover:border-brand focus:outline-none focus:ring-2 focus:ring-brand focus:border-transparent hover:shadow-md" value="https://petwow.vn" />
+        <input class="w-full border p-3 rounded-lg transition-all duration-200 hover:border-brand focus:outline-none focus:ring-2 focus:ring-brand focus:border-transparent hover:shadow-md"
+          value="294 Lê Quang Định, Phường 11, Bình Thạnh" />
+        <input class="w-full border p-3 rounded-lg transition-all duration-200 hover:border-brand focus:outline-none focus:ring-2 focus:ring-brand focus:border-transparent hover:shadow-md"
+          value="https://google.com/maps/dir/10.3088128,105.7718272/294+Lê+Quang+Định" />
+
+        <div class="flex justify-end gap-3">
+          <button type="button" onclick="closeModal()" class="px-5 py-2 rounded-lg border transition-all duration-200 hover:bg-gray-50 hover:border-gray-300 hover:scale-105 active:scale-95">
+            Hủy
+          </button>
+          <button type="submit" class="px-5 py-2 rounded-lg bg-brand text-white transition-all duration-200 hover:bg-brandDark hover:scale-105 hover:shadow-lg active:scale-95">
+            Lưu
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    function openModal() {
+      const modal = document.getElementById('editModal');
+      const modalContent = document.getElementById('modalContent');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      // Trigger animation
+      setTimeout(() => {
+        modalContent.classList.remove('scale-95', 'opacity-0');
+        modalContent.classList.add('scale-100', 'opacity-100');
+      }, 10);
+    }
+    function closeModal() {
+      const modal = document.getElementById('editModal');
+      const modalContent = document.getElementById('modalContent');
+      modalContent.classList.remove('scale-100', 'opacity-100');
+      modalContent.classList.add('scale-95', 'opacity-0');
+      setTimeout(() => {
+        modal.classList.add('hidden');
+        modal.classList.remove('flex');
+      }, 300);
+    }
+  </script>
+
+  <script>
+  function toggleSidebar() {
+    document.getElementById("sidebar").classList.toggle("-translate-x-full");
+    document.getElementById("sidebarOverlay").classList.toggle("hidden");
+  }
+  </script>
+  <!-- Link với notifications.js -->
+  <script src="js/notifications.js"></script>
+
+</body>
+</html>

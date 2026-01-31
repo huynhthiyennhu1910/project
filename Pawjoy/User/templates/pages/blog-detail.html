@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="vi" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chi tiết bài viết - PawJoy</title>
+    <link rel="icon" type="image/png" href="../../assets/images/logo/logo_color.png" />
+    <link rel="apple-touch-icon" href="../../assets/images/logo/logo_color.png" />
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Font Awesome Icons -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet"/>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Cấu hình Tailwind CSS -->
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            fontFamily: {
+              sans: ['"Plus Jakarta Sans"', "sans-serif"],
+              serif: ['"Playfair Display"', "serif"],
+            },
+            colors: {
+              brand: "#D97706",
+              brandLight: "#FFFBEB",
+              brandDark: "#92400E",
+              accent: "#059669",
+              dark: "#3F2212",
+              slate: "#1F2937",
+              cream: "#FDFBF7",
+              paper: "#F3F4F6",
+            },
+            boxShadow: {
+              soft: "0 20px 40px -15px rgba(0, 0, 0, 0.05)",
+              card: "0 10px 30px -5px rgba(0, 0, 0, 0.1)",
+            },
+            animation: {
+              "fade-up": "fadeUp 0.8s ease-out forwards",
+            },
+            keyframes: {
+              fadeUp: {
+                "0%": { opacity: "0", transform: "translateY(20px)" },
+                "100%": { opacity: "1", transform: "translateY(0)" },
+              },
+            },
+          },
+        },
+      };
+    </script>
+    
+    <!-- CSS tùy chỉnh -->
+    <style>
+      @media (min-width: 1024px) {
+        .footer-content { display: block !important; opacity: 1 !important; height: auto !important; margin-top: 1.5rem; pointer-events: auto; }
+        .footer-arrow { display: none !important; }
+        .footer-heading { pointer-events: none !important; cursor: default !important; justify-content: flex-start !important; }
+        .footer-col { border-bottom: none !important; margin-bottom: 0 !important; padding-bottom: 0 !important; }
+      }
+      .sidebar-sticky { position: sticky; top: 100px; height: fit-content; }
+      
+      /* Style cho điều hướng bài viết */
+      .bp-detail_postnp {
+        width: 100%;
+      }
+      .bp-detail_postnp a {
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+        padding: 0.875rem 1rem;
+        background: #F3F4F6;
+        border-radius: 0.75rem;
+        color: #3F2212;
+        font-weight: 600;
+        font-size: 0.875rem;
+        transition: all 0.3s ease;
+        border: 1px solid transparent;
+        width: 100%;
+        text-decoration: none;
+      }
+      .bp-detail_postnp a:hover {
+        background: #D97706;
+        color: white;
+        transform: translateX(-2px);
+        border-color: #D97706;
+      }
+      #next-post-nav a:hover {
+        transform: translateX(2px);
+      }
+      .bp-detail_postnp .post-nav-disabled {
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+        padding: 0.875rem 1rem;
+        opacity: 0.4;
+        cursor: not-allowed;
+        pointer-events: none;
+        width: 100%;
+      }
+      .bp-detail_postnp .post-nav-title {
+        display: none;
+        font-size: 0.75rem;
+        color: #6B7280;
+        margin-top: 0.25rem;
+        line-height: 1.4;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+      @media (min-width: 768px) {
+        .bp-detail_postnp a {
+          padding: 1rem 1.25rem;
+          font-size: 0.9375rem;
+        }
+        .bp-detail_postnp .post-nav-title {
+          display: -webkit-box;
+          -webkit-line-clamp: 1;
+          -webkit-box-orient: vertical;
+        }
+      }
+      @media (min-width: 1024px) {
+        .bp-detail_postnp a {
+          padding: 1rem 1.5rem;
+        }
+      }
+      
+      /* Style cho nội dung bài viết */
+      #detail-content p { 
+        margin-bottom: 1.5rem;
+        line-height: 1.8;
+      }
+      #detail-content h3 { 
+        font-family: 'Playfair Display', serif;
+        font-size: 1.5rem;
+        font-weight: 700;
+        color: #3F2212;
+        margin-top: 2rem;
+        margin-bottom: 1rem;
+      }
+      #detail-content ul { 
+        list-style-type: disc;
+        padding-left: 1.5rem;
+        margin-bottom: 1.5rem;
+      }
+      #detail-content li { 
+        margin-bottom: 0.5rem;
+      }
+      #detail-content img { 
+        border-radius: 1rem;
+        margin: 2rem 0;
+        box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+        width: 100%;
+      }
+    </style>
+    
+    <!-- CSS chủ đề Giáng Sinh -->
+    <link rel="stylesheet" href="../../assets/css/christmas-theme.css">
+</head>
+<body class="font-sans text-dark bg-cream antialiased selection:bg-brand selection:text-white flex flex-col min-h-screen">
+    <!-- Container hiệu ứng tuyết rơi Giáng Sinh - pointer-events: none để không chặn tương tác -->
+    <div id="snow-container" class="fixed inset-0 pointer-events-none z-[5]"></div>
+
+    <!-- HEADER -->
+    <div id="header"></div>
+
+    <main class="flex-grow pt-28 md:pt-36 pb-12">
+      <!-- Breadcrumb -->
+      <section class="container mx-auto px-6 mb-8">
+        <div class="text-sm text-gray-500 flex items-center gap-2 overflow-hidden">
+          <a href="../../index.html" class="hover:text-brand transition flex-shrink-0">Trang chủ</a>
+          <span class="text-gray-300">/</span>
+          <a href="blog.html" class="hover:text-brand transition flex-shrink-0">Blog</a>
+          <span class="text-gray-300">/</span>
+          <span id="breadcrumb-title" class="text-brand font-bold truncate">Đang tải...</span>
+        </div>
+      </section>
+
+      <!-- Nội dung chính -->
+      <section class="container mx-auto px-6">
+        <div class="flex flex-col lg:flex-row gap-12">
+          
+            <!-- Sidebar -->
+            <aside class="lg:w-1/3 space-y-8 order-2 lg:order-1 sidebar-sticky h-fit">
+                <!-- Tìm kiếm -->
+                <div class="bg-white p-6 rounded-[2rem] shadow-card border border-gray-100">
+                    <h3 class="font-serif text-xl font-bold mb-4 border-l-4 border-brand pl-3 text-dark">Tìm kiếm</h3>
+                    <div class="relative">
+                        <form action="blog.html" method="GET">
+                            <input type="text" name="search" placeholder="Tìm bài viết..." class="w-full bg-paper border border-transparent rounded-xl py-3 pl-4 pr-10 focus:outline-none focus:border-brand focus:bg-white transition font-bold text-sm text-dark placeholder-gray-400">
+                            <button type="submit" class="absolute right-3 top-3 text-gray-400 hover:text-brand"><i class="fas fa-search"></i></button>
+                        </form>
+                    </div>
+                </div>
+
+                <!-- Chủ đề -->
+                <div class="bg-white p-6 rounded-[2rem] shadow-card border border-gray-100">
+                    <h3 class="font-serif text-xl font-bold mb-4 border-l-4 border-brand pl-3 text-dark">Chủ đề</h3>
+                    <ul id="category-list" class="space-y-2">
+                        <li class="text-center text-gray-400 text-sm py-4"><i class="fas fa-circle-notch fa-spin"></i> Đang tải...</li>
+                    </ul>
+                </div>
+
+                <!-- Bài viết mới -->
+                <div class="bg-white p-6 rounded-[2rem] shadow-card border border-gray-100">
+                    <h3 class="font-serif text-xl font-bold mb-6 border-l-4 border-brand pl-3 text-dark">Bài viết mới</h3>
+                    <div id="recent-posts-container" class="space-y-5"></div>
+                </div>
+
+                <!-- Bình luận mới -->
+                <div class="bg-white p-6 rounded-[2rem] shadow-card border border-gray-100">
+                    <h3 class="font-serif text-xl font-bold mb-6 border-l-4 border-brand pl-3 text-dark">Bình luận mới</h3>
+                    <div id="recent-comments-container" class="space-y-4">
+                        <div class="text-center text-gray-400 text-sm py-4"><i class="fas fa-circle-notch fa-spin"></i> Đang tải...</div>
+                    </div>
+                </div>
+
+                <!-- Từ khóa -->
+                <div class="bg-white p-6 rounded-[2rem] shadow-card border border-gray-100">
+                    <h3 class="font-serif text-xl font-bold mb-4 border-l-4 border-brand pl-3 text-dark">Từ khóa</h3>
+                    <div class="flex flex-wrap gap-2">
+                        <a href="blog.html?search=spa" class="px-3 py-1.5 bg-gray-100 rounded-lg text-xs font-bold text-gray-600 hover:bg-brand hover:text-white transition">#SpaChoMeo</a>
+                        <a href="blog.html?search=dinh dưỡng" class="px-3 py-1.5 bg-gray-100 rounded-lg text-xs font-bold text-gray-600 hover:bg-brand hover:text-white transition">#DinhDuong</a>
+                        <a href="blog.html?search=review" class="px-3 py-1.5 bg-gray-100 rounded-lg text-xs font-bold text-gray-600 hover:bg-brand hover:text-white transition">#Review</a>
+                        <a href="blog.html?search=huấn luyện" class="px-3 py-1.5 bg-gray-100 rounded-lg text-xs font-bold text-gray-600 hover:bg-brand hover:text-white transition">#HuanLuyen</a>
+                        <a href="blog.html?search=sức khỏe" class="px-3 py-1.5 bg-gray-100 rounded-lg text-xs font-bold text-gray-600 hover:bg-brand hover:text-white transition">#SucKhoe</a>
+                    </div>
+                </div>
+            </aside>
+
+            <!-- Nội dung bài viết chi tiết -->
+            <div class="lg:w-2/3 order-1 lg:order-2">
+                <article class="bg-white rounded-[2rem] shadow-card border border-gray-100 overflow-hidden mb-12 animate-fade-up">
+                    
+                    <!-- Ảnh bìa và thông tin bài viết -->
+                    <div class="relative h-64 md:h-96 w-full bg-gray-200">
+                        <img 
+                            id="detail-image" 
+                            src="" 
+                            onerror="this.src='https://placehold.co/800x400/e2e8f0/64748b?text=PawJoy'" 
+                            class="absolute inset-0 w-full h-full object-cover">
+                        
+                        <div class="absolute bottom-0 left-0 w-full bg-gradient-to-t from-black/90 via-black/50 to-transparent p-6 md:p-10">
+                            <span id="detail-category" class="bg-brand text-white text-xs font-bold px-3 py-1 rounded-md uppercase mb-3 inline-block shadow-sm"></span>
+                            <h1 id="detail-title" class="font-serif text-2xl md:text-4xl font-bold text-white leading-tight mb-4 drop-shadow-md">
+                                Đang tải nội dung...
+                            </h1>
+                            <div class="flex flex-wrap items-center gap-4 text-white/90 text-sm font-medium">
+                                <span class="flex items-center gap-2">
+                                    <i class="far fa-user text-brand"></i> 
+                                    <span id="detail-author"></span>
+                                </span>
+                                <span class="hidden md:inline text-white/50">•</span>
+                                <span class="flex items-center gap-2">
+                                    <i class="far fa-clock"></i> 
+                                    <span id="detail-date"></span>
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Nội dung bài viết -->
+                    <div class="p-6 md:p-12">
+                        <!-- Tóm tắt -->
+                        <p id="detail-desc" class="text-lg text-gray-600 mb-8 font-medium italic border-l-4 border-brand pl-6 bg-brand/5 py-6 rounded-r-xl leading-relaxed">
+                        </p>
+
+                        <!-- Nội dung chi tiết -->
+                        <div id="detail-content" class="text-gray-700 text-lg leading-relaxed mb-10">
+                        </div>
+
+                        <!-- Chia sẻ mạng xã hội -->
+                        <div class="mt-12 pt-8 border-t border-gray-100 flex flex-col md:flex-row justify-between items-center gap-6">
+                            <div class="flex items-center gap-3">
+                                <span class="font-bold text-dark mr-2 text-sm uppercase tracking-wide">
+                                    Chia sẻ bài viết:
+                                </span>
+                                <a href="#" class="w-10 h-10 rounded-full bg-[#1877F2] text-white flex items-center justify-center hover:opacity-90 transition shadow-md hover:-translate-y-1">
+                                    <i class="fab fa-facebook-f"></i>
+                                </a>
+                                <a href="#" class="w-10 h-10 rounded-full bg-[#1DA1F2] text-white flex items-center justify-center hover:opacity-90 transition shadow-md hover:-translate-y-1">
+                                    <i class="fab fa-twitter"></i>
+                                </a>
+                                <a href="#" class="w-10 h-10 rounded-full bg-gray-800 text-white flex items-center justify-center hover:opacity-90 transition shadow-md hover:-translate-y-1">
+                                    <i class="fas fa-envelope"></i>
+                                </a>
+                            </div>
+                        </div>
+
+                        <!-- Điều hướng bài viết (Bài trước / Bài tiếp theo) -->
+                        <div class="gl-1-r bp-detail_postnp mt-12 pt-8 border-t border-gray-100">
+                            <!-- Bãi trước / sau -->
+                            <div class="flex flex-col md:flex-row justify-between items-stretch gap-4">
+                                <!-- Bài trước -->
+                                <div id="prev-post-nav" class="w-full md:flex-1 group">
+                                    <!-- Nội dung sẽ được render bằng JavaScript -->
+                                </div>
+                                
+                                <!-- Bài tiếp theo -->
+                                <div id="next-post-nav" class="w-full md:flex-1 group md:text-right">
+                                    <!-- Nội dung sẽ được render bằng JavaScript -->
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Bình luận -->
+                        <div id="comments-section" class="mt-16 pt-10 border-t border-gray-100">
+                            <h3 id="detail-comments-count" class="font-serif text-2xl font-bold text-dark mb-8 border-l-4 border-brand pl-3">
+                                0 Bình luận
+                            </h3>
+                            
+                            <!-- Danh sách bình luận -->
+                            <div id="detail-comments-list" class="mb-12 space-y-6">
+                            </div>
+                        
+                            <!-- Form bình luận -->
+                            <div class="bg-paper p-6 md:p-8 rounded-[2rem] border border-gray-100">
+                                <h4 class="font-bold text-lg text-dark mb-4 flex items-center gap-2">
+                                    <i class="far fa-edit text-brand"></i> Để lại ý kiến của bạn
+                                </h4>
+                                
+                                <form class="space-y-4" onsubmit="event.preventDefault(); if (typeof showAlertModal === 'function') { showAlertModal('Cảm ơn bạn đã gửi bình luận! Chức năng đang được hoàn thiện.', 'info'); } else { alert('Cảm ơn bạn đã gửi bình luận! Chức năng đang được hoàn thiện.'); }">
+                                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                                        <input 
+                                            type="text" 
+                                            placeholder="Họ tên *" 
+                                            required 
+                                            class="w-full bg-white border border-transparent focus:border-brand rounded-xl px-4 py-3 text-sm focus:outline-none transition shadow-sm placeholder-gray-400 text-dark">
+                                        <input 
+                                            type="email" 
+                                            placeholder="Email *" 
+                                            required 
+                                            class="w-full bg-white border border-transparent focus:border-brand rounded-xl px-4 py-3 text-sm focus:outline-none transition shadow-sm placeholder-gray-400 text-dark">
+                                    </div>
+                                    
+                                    <textarea 
+                                        rows="4" 
+                                        placeholder="Nội dung bình luận *" 
+                                        required 
+                                        class="w-full bg-white border border-transparent focus:border-brand rounded-xl px-4 py-3 text-sm focus:outline-none transition shadow-sm resize-none placeholder-gray-400 text-dark">
+                                    </textarea>
+                                    
+                                    <button 
+                                        type="submit" 
+                                        class="bg-brand text-white font-bold py-3 px-8 rounded-xl hover:bg-brandDark transition shadow-lg transform hover:-translate-y-1 w-full md:w-auto">
+                                        Gửi bình luận
+                                    </button>
+                                </form>
+                            </div>
+                        </div>
+
+                    </div>
+                </article>
+            </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- FOOTER -->
+    <div id="footer"></div>
+    
+    <script src="../../assets/js/script.js"></script>
+    <!-- Load header và footer động -->
+    <script>
+      document.addEventListener("DOMContentLoaded", () => {
+        fetch("../../templates/partials/header.html")
+          .then((res) => res.text())
+          .then((html) => {
+            document.getElementById("header").innerHTML = html;
+            setTimeout(() => {
+              if (typeof updateFavoriteBadge === 'function') {
+                updateFavoriteBadge();
+              }
+            }, 100);
+          });
+
+        fetch("../../templates/partials/footer.html")
+          .then((res) => res.text())
+          .then((html) => (document.getElementById("footer").innerHTML = html));
+      });
+    </script>
+    <script src="../../assets/js/lib/alert-modal.js"></script>
+    <script src="../../assets/js/lib/favorite-badge.js"></script>
+    <script type="module" src="../../assets/js/lib/mobile-menu.js"></script>
+    <script type="module" src="../../assets/js/lib/footer.js"></script>
+    <script src="../../assets/js/scroll.js"></script>
+    
+    <!-- Hiệu ứng tuyết rơi Giáng Sinh -->
+    <script src="../../assets/js/christmas-snow.js"></script>
+</body>
+</html>

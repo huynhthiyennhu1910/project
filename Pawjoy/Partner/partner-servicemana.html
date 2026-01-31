@@ -1,0 +1,835 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Quản lý dịch vụ - PawJoy Partner</title>
+  <link rel="icon" type="image/png" href="../../assets/images/logo/logo_color.png" />
+  <link rel="apple-touch-icon" href="../../assets/images/logo/logo_color.png" />
+
+  <!-- Tailwind -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Font Awesome -->
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+
+  <!-- Google Fonts -->
+  <link
+    href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    rel="stylesheet">
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+            serif: ['"Playfair Display"', 'serif'],
+          },
+          colors: {
+            brand: "#D97706",
+            brandDark: "#92400E",
+            cream: "#FDFBF7",
+            dark: "#3F2212",
+          }
+        }
+      }
+    }
+  </script>
+</head>
+
+<body class="bg-cream font-sans text-dark">
+    <!-- SIDEBAR OVERLAY (MOBILE) -->
+  <div id="sidebarOverlay"
+    onclick="toggleSidebar()"
+    class="fixed inset-0 bg-black/50 z-30 hidden lg:hidden"></div>
+
+  <!-- SIDEBAR -->
+  <aside id="sidebar"
+  class="fixed left-0 top-0 h-screen bg-white shadow-lg w-64 z-40
+         transform -translate-x-full lg:translate-x-0
+         transition-transform duration-300">
+
+    <div class="flex flex-col h-full">
+
+      <!-- Logo -->
+      <div class="h-20 flex items-center px-6 border-b">
+        <a href="partner-dashboard.html" class="flex items-center gap-3 group">
+          <img 
+                src="./assets/images/logo/logo_color.png" 
+                alt="PawJoy Logo" 
+                class="h-16 md:auto w-auto object-contain transition-all duration-300 group-hover:scale-110 group-hover:rotate-2"
+                onerror="this.src='../../assets/images/logo/logo_color.png'"
+            />
+        </a>
+      </div>
+
+      <!-- Menu  -->
+      <nav class="flex-1 py-6 px-4 space-y-1">
+
+        <!-- Tổng quan - dashboard-->
+        <a href="partner-dashboard.html"
+      class="flex items-center gap-3 px-4 py-3 rounded-xl text-gray-600 hover:bg-gray-50 hover:text-brand transition-all duration-200 hover:translate-x-1 group">
+      <i class="fas fa-chart-pie transition-transform duration-200 group-hover:scale-110"></i>
+      <span>Tổng quan</span>
+    </a>
+
+        <!-- Quản lý cửa hàng -->
+    <a href="partner-shopmana.html"
+      class="flex items-center gap-3 px-4 py-3 rounded-xl text-gray-600 hover:bg-gray-50 hover:text-brand transition-all duration-200 hover:translate-x-1 group">
+      <i class="fas fa-store transition-transform duration-200 group-hover:scale-110"></i>
+      <span>Quản lý cửa hàng</span>
+    </a>
+
+        <!-- Quản lý dịch vụ -->
+        <a href="partner-servicemana.html"
+         class="flex items-center gap-3 px-4 py-3 rounded-xl bg-gradient-to-r from-brand/10 to-brand/5 text-brand font-semibold transition-all duration-200 hover:shadow-md group">
+          <i class="fas fa-concierge-bell transition-transform duration-200 group-hover:scale-110 group-hover:rotate-12"></i>
+          <span>Quản lý dịch vụ</span>
+        </a>
+
+      <!-- Quản lý lịch đặt -->
+        <a href="partner-ordersmana.html"
+          class="flex items-center gap-3 px-4 py-3 rounded-xl text-gray-600 hover:bg-gray-50 hover:text-brand transition-all duration-200 hover:translate-x-1 group">
+          <i class="fas fa-calendar-alt transition-transform duration-200 group-hover:scale-110"></i>
+          <span>Quản lý lịch đặt</span>
+        </a>
+
+      <!-- Quản lý tài chính -->
+        <a href="partner-financemana.html"
+          class="flex items-center gap-3 px-4 py-3 rounded-xl text-gray-600 hover:bg-gray-50 hover:text-brand transition-all duration-200 hover:translate-x-1 group">
+          <i class="fas fa-wallet transition-transform duration-200 group-hover:scale-110"></i>
+          <span>Quản lý tài chính</span>
+        </a>
+
+      <!-- Khuyến mãi -->
+        <a href="partner-vouchers.html"
+         class="flex items-center gap-3 px-4 py-3 rounded-xl text-gray-600 hover:bg-gray-50 hover:text-brand transition-all duration-200 hover:translate-x-1 group">
+          <i class="fas fa-tags transition-transform duration-200 group-hover:scale-110"></i>
+          <span>Khuyến mãi</span>
+        </a>
+
+        <!-- Giờ hoạt động-->
+        <a href="partner-time.html"
+         class="flex items-center gap-3 px-4 py-3 rounded-xl text-gray-600 hover:bg-gray-50 hover:text-brand transition-all duration-200 hover:translate-x-1 group">
+          <i class="fas fa-clock transition-transform duration-200 group-hover:scale-110"></i>
+          <span>Giờ hoạt động</span>
+        </a>
+
+         <!-- Hỗ trợ-->
+        <a href="partner-support.html"
+          class="flex items-center gap-3 px-4 py-3 rounded-xl text-gray-600 hover:bg-gray-50 hover:text-brand transition-all duration-200 hover:translate-x-1 group">
+          <i class="fas fa-headset transition-transform duration-200 group-hover:scale-110"></i>
+          <span>Hỗ trợ</span>
+        </a>
+        
+         <!-- Cài đặt-->
+        <a href="partner-settings.html"
+          class="flex items-center gap-3 px-4 py-3 rounded-xl text-gray-600 hover:bg-gray-50 hover:text-brand transition-all duration-200 hover:translate-x-1 group">
+          <i class="fas fa-cog transition-transform duration-200 group-hover:rotate-90"></i>
+          <span>Cài đặt</span>
+        </a>
+
+      </nav>
+
+
+      <!-- Logout -->
+      <div class="border-t p-4">
+        <a href="#"
+          class="flex items-center gap-3 px-4 py-3 rounded-xl text-red-600 hover:bg-red-50 font-semibold transition-all duration-200 hover:translate-x-1 group">
+          <i class="fas fa-sign-out-alt transition-transform duration-200 group-hover:scale-110"></i>
+          <span>Đăng xuất</span>
+        </a>
+      </div>
+
+      <!-- User -->
+      <div class="border-t border-gray-100 p-4">
+        <div class="flex items-center gap-3">
+          <div
+            class="w-10 h-10 rounded-full bg-gradient-to-tr from-brand to-brandDark text-white flex items-center justify-center font-bold">
+            A</div>
+      <div class="border-t p-4">
+        <p class="font-semibold text-sm">Trần Thị Minh Anh</p>
+        <p class="text-xs text-gray-500">anhtran.31231023215@...</p>
+      </div>
+
+    </div>
+  </aside>
+
+
+  <!-- MAIN CONTENT -->
+    <div class="ml-0 lg:ml-64">
+    <header class="sticky top-0 z-30 bg-white/80 backdrop-blur-md border-b border-gray-100 shadow-sm">
+      <div class="h-20 px-6 flex items-center justify-between">
+
+        <!-- NÚT MỞ SIDEBAR (MOBILE) -->
+        <button onclick="toggleSidebar()"
+          class="lg:hidden w-10 h-10 rounded-xl hover:bg-gray-100 flex items-center justify-center transition-all duration-200 hover:scale-110 active:scale-95">
+          <i class="fas fa-bars text-xl transition-transform duration-200 hover:rotate-90"></i>
+        </button>
+
+        <div>
+          <h2 class="text-xl font-bold text-dark">QUẢN LÝ DỊCH VỤ</h2>
+        </div>
+        <div class="flex items-center gap-4">
+          <div class="relative">
+            <button id="notificationBtn" onclick="toggleNotificationDropdown()" class="relative w-10 h-10 flex items-center justify-center rounded-full hover:bg-brand/10 transition-all duration-200 hover:scale-110 active:scale-95 group">
+              <i class="far fa-bell text-dark text-lg transition-transform duration-200 group-hover:animate-pulse"></i>
+              <span id="notificationBadge" class="absolute -top-1 -right-1 min-w-[18px] h-[18px] bg-red-500 rounded-full transition-transform duration-200 group-hover:scale-125 flex items-center justify-center text-white text-[10px] font-bold px-1 hidden"></span>
+            </button>
+            
+            <!-- Notification Dropdown -->
+            <div id="notificationDropdown" class="hidden absolute right-0 mt-2 w-80 bg-white rounded-2xl shadow-2xl border border-gray-100 z-50 overflow-hidden transform transition-all duration-300 opacity-0 scale-95">
+              <div class="px-4 py-3 border-b border-gray-100 bg-cream flex items-center justify-between">
+                <h3 class="font-bold text-dark">Thông báo</h3>
+                <button onclick="markAllAsRead()" class="text-sm text-brand hover:text-brandDark font-semibold transition-colors duration-200">
+                  Đánh dấu đã đọc tất cả
+                </button>
+              </div>
+              <div class="max-h-96 overflow-y-auto" id="notificationList">
+                <!-- Notifications will be inserted here -->
+              </div>
+              <div class="px-4 py-3 border-t border-gray-100 bg-cream text-center">
+                <button onclick="closeNotificationDropdown()" class="text-sm text-brand hover:text-brandDark font-semibold transition-colors duration-200">
+                  Đóng
+                </button>
+              </div>
+            </div>
+          </div>
+          <div
+            class="w-10 h-10 rounded-full bg-gradient-to-tr from-brand to-brandDark text-white flex items-center justify-center font-bold cursor-pointer transition-all duration-200 hover:scale-110 hover:shadow-lg active:scale-95">
+            A</div>
+        </div>
+      </div>
+    </header>
+
+    <main class="p-6">
+      <div class="space-y-6">
+
+
+    <!-- Header -->
+    <div class="flex justify-between items-center mb-8">
+      <div>
+        <h1 class="text-3xl font-serif font-bold">Các dịch vụ</h1>
+        <p class="text-gray-500">Danh sách dịch vụ và giá hiện tại</p>
+      </div>
+      <button onclick="openModal()"
+        class="px-5 py-3 bg-brand text-white rounded-xl font-semibold hover:bg-brandDark transition-all duration-200 hover:scale-105 hover:shadow-lg active:scale-95 flex items-center gap-2 group">
+        <i class="fas fa-plus transition-transform duration-200 group-hover:rotate-90"></i> Thêm dịch vụ
+      </button>
+    </div>
+
+    <!-- CONTENT -->
+    <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+
+      <!-- LEFT: SERVICES -->
+      <div class="lg:col-span-2 space-y-6">
+
+        <!-- CATEGORY 1 -->
+        <div class="bg-white rounded-xl shadow p-6 transition-all duration-300 hover:shadow-xl hover:scale-[1.01]">
+          <h3 class="text-xl font-semibold mb-4 transition-colors duration-200 hover:text-brand">Tắm và vệ sinh</h3>
+
+          <div class="space-y-3">
+            <div class="flex justify-between items-center border-b pb-2 hover:bg-gray-50 -mx-2 px-2 py-1 rounded transition-colors duration-200">
+              <span class="flex-1 transition-colors duration-200 hover:text-brand">Tắm sấy</span>
+              <div class="flex gap-4 items-center">
+                <span class="font-semibold transition-colors duration-200 hover:text-brand">170.000đ</span>
+                <button onclick="openEditModal('Tắm sấy', '170000', 'Tắm và vệ sinh')" 
+                  class="text-brand hover:text-brandDark hover:bg-brand/10 p-2 rounded-lg transition-all duration-200 hover:scale-110" 
+                  title="Chỉnh sửa dịch vụ">
+                  <i class="fas fa-edit"></i>
+                </button>
+              </div>
+            </div>
+
+            <div class="flex justify-between items-center border-b pb-2 hover:bg-gray-50 -mx-2 px-2 py-1 rounded transition-colors duration-200">
+              <span class="flex-1 transition-colors duration-200 hover:text-brand">Tắm vệ sinh</span>
+              <div class="flex gap-4 items-center">
+                <span class="font-semibold transition-colors duration-200 hover:text-brand">220.000đ</span>
+                <button onclick="openEditModal('Tắm vệ sinh', '220000', 'Tắm và vệ sinh')" 
+                  class="text-brand hover:text-brandDark hover:bg-brand/10 p-2 rounded-lg transition-all duration-200 hover:scale-110" 
+                  title="Chỉnh sửa dịch vụ">
+                  <i class="fas fa-edit"></i>
+                </button>
+              </div>
+            </div>
+
+            <div class="flex justify-between items-center hover:bg-gray-50 -mx-2 px-2 py-1 rounded transition-colors duration-200">
+              <span class="flex-1 transition-colors duration-200 hover:text-brand">Tắm cạo</span>
+              <div class="flex gap-4 items-center">
+                <span class="font-semibold transition-colors duration-200 hover:text-brand">350.000đ</span>
+                <button onclick="openEditModal('Tắm cạo', '350000', 'Tắm và vệ sinh')" 
+                  class="text-brand hover:text-brandDark hover:bg-brand/10 p-2 rounded-lg transition-all duration-200 hover:scale-110" 
+                  title="Chỉnh sửa dịch vụ">
+                  <i class="fas fa-edit"></i>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- CATEGORY 2-->
+        <div class="bg-white rounded-xl shadow p-6 transition-all duration-300 hover:shadow-xl hover:scale-[1.01]">
+          <h3 class="text-xl font-semibold mb-4 transition-colors duration-200 hover:text-brand">Cắt tỉa</h3>
+          <div class="flex justify-between items-center hover:bg-gray-50 -mx-2 px-2 py-1 rounded transition-colors duration-200">
+            <span class="flex-1 transition-colors duration-200 hover:text-brand">Tắm vệ sinh cắt tỉa</span>
+            <div class="flex gap-4 items-center">
+              <span class="font-semibold transition-colors duration-200 hover:text-brand">380.000đ</span>
+              <button onclick="openEditModal('Tắm vệ sinh cắt tỉa', '380000', 'Cắt tỉa')" 
+                class="text-brand hover:text-brandDark hover:bg-brand/10 p-2 rounded-lg transition-all duration-200 hover:scale-110" 
+                title="Chỉnh sửa dịch vụ">
+                <i class="fas fa-edit"></i>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- CATEGORY 3-->
+        <div class="bg-white rounded-xl shadow p-6 transition-all duration-300 hover:shadow-xl hover:scale-[1.01]">
+          <h3 class="text-xl font-semibold mb-4 transition-colors duration-200 hover:text-brand">Chăm sóc móng</h3>
+          <div class="space-y-3">
+            <div class="flex justify-between items-center hover:bg-gray-50 -mx-2 px-2 py-1 rounded transition-colors duration-200">
+              <span class="flex-1 transition-colors duration-200 hover:text-brand">Cắt mài móng</span>
+              <div class="flex gap-4 items-center">
+                <span class="font-semibold transition-colors duration-200 hover:text-brand">40.000đ</span>
+                <button onclick="openEditModal('Cắt mài móng', '40000', 'Chăm sóc móng')" 
+                  class="text-brand hover:text-brandDark hover:bg-brand/10 p-2 rounded-lg transition-all duration-200 hover:scale-110" 
+                  title="Chỉnh sửa dịch vụ">
+                  <i class="fas fa-edit"></i>
+                </button>
+              </div>
+            </div>
+
+            <div class="flex justify-between items-center hover:bg-gray-50 -mx-2 px-2 py-1 rounded transition-colors duration-200">
+              <span class="flex-1 transition-colors duration-200 hover:text-brand">Vệ sinh, nhổ lông tai</span>
+              <div class="flex gap-4 items-center">
+                <span class="font-semibold transition-colors duration-200 hover:text-brand">40.000đ</span>
+                <button onclick="openEditModal('Vệ sinh, nhổ lông tai', '40000', 'Chăm sóc móng')" 
+                  class="text-brand hover:text-brandDark hover:bg-brand/10 p-2 rounded-lg transition-all duration-200 hover:scale-110" 
+                  title="Chỉnh sửa dịch vụ">
+                  <i class="fas fa-edit"></i>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- CATEGORY 4-->
+        <div class="bg-white rounded-xl shadow p-6 transition-all duration-300 hover:shadow-xl hover:scale-[1.01]">
+          <h3 class="text-xl font-semibold mb-4 transition-colors duration-200 hover:text-brand">Nhuộm</h3>
+          <div class="flex justify-between items-center hover:bg-gray-50 -mx-2 px-2 py-1 rounded transition-colors duration-200">
+            <span class="flex-1 transition-colors duration-200 hover:text-brand">Nhuộm</span>
+            <div class="flex gap-4 items-center">
+              <span class="font-semibold transition-colors duration-200 hover:text-brand">400.000đ</span>
+              <button onclick="openEditModal('Nhuộm', '400000', 'Nhuộm')" 
+                class="text-brand hover:text-brandDark hover:bg-brand/10 p-2 rounded-lg transition-all duration-200 hover:scale-110" 
+                title="Chỉnh sửa dịch vụ">
+                <i class="fas fa-edit"></i>
+              </button>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- RIGHT: REVIEWS -->
+      <div class="bg-white rounded-xl shadow p-6 space-y-6 transition-all duration-300 hover:shadow-xl">
+        <!-- Header -->
+        <div>
+          <h3 class="text-xl font-semibold mb-4 transition-colors duration-200 hover:text-brand">Đánh giá</h3>
+          
+          <!-- Overall Rating -->
+          <div class="flex items-center gap-3 mb-4 pb-4 border-b">
+            <div class="text-center transition-transform duration-200 hover:scale-110">
+              <div class="text-4xl font-bold text-dark transition-colors duration-200 hover:text-brand">4.8</div>
+              <div class="flex items-center gap-1 text-yellow-500 mt-1">
+                <i class="fas fa-star text-sm transition-transform duration-200 hover:scale-125"></i>
+                <i class="fas fa-star text-sm transition-transform duration-200 hover:scale-125"></i>
+                <i class="fas fa-star text-sm transition-transform duration-200 hover:scale-125"></i>
+                <i class="fas fa-star text-sm transition-transform duration-200 hover:scale-125"></i>
+                <i class="fas fa-star-half-alt text-sm transition-transform duration-200 hover:scale-125"></i>
+              </div>
+            </div>
+            <div class="flex-1">
+              <p class="text-sm text-gray-600 mb-2">Dựa trên <span class="font-semibold text-dark">3 đánh giá</span></p>
+              
+              <!-- Rating Distribution -->
+              <div class="space-y-1.5">
+                <div class="flex items-center gap-2 text-xs">
+                  <span class="w-8 text-gray-600">5★</span>
+                  <div class="flex-1 h-2 bg-gray-100 rounded-full overflow-hidden">
+                    <div class="h-full bg-yellow-500 rounded-full" style="width: 66%"></div>
+                  </div>
+                  <span class="w-6 text-gray-500">2</span>
+                </div>
+                <div class="flex items-center gap-2 text-xs">
+                  <span class="w-8 text-gray-600">4★</span>
+                  <div class="flex-1 h-2 bg-gray-100 rounded-full overflow-hidden">
+                    <div class="h-full bg-yellow-500 rounded-full" style="width: 33%"></div>
+                  </div>
+                  <span class="w-6 text-gray-500">1</span>
+                </div>
+                <div class="flex items-center gap-2 text-xs">
+                  <span class="w-8 text-gray-600">3★</span>
+                  <div class="flex-1 h-2 bg-gray-100 rounded-full overflow-hidden">
+                    <div class="h-full bg-gray-200 rounded-full" style="width: 0%"></div>
+                  </div>
+                  <span class="w-6 text-gray-500">0</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Reviews List -->
+        <div class="space-y-4 max-h-[600px] overflow-y-auto pr-2">
+          <!-- Review 1 -->
+          <div class="border-b pb-4 last:border-b-0 transition-all duration-200 hover:bg-gray-50 -mx-2 px-2 py-2 rounded-lg">
+            <div class="flex items-start gap-3">
+              <div class="w-10 h-10 rounded-full bg-gradient-to-br from-brand to-brandDark text-white flex items-center justify-center font-bold text-sm flex-shrink-0 transition-all duration-200 hover:scale-110 hover:shadow-lg">
+                MA
+              </div>
+              <div class="flex-1 min-w-0">
+                <div class="flex items-center justify-between gap-2 mb-1">
+                  <p class="font-semibold text-dark">Minh Anh</p>
+                  <span class="text-xs text-gray-500 whitespace-nowrap">2 ngày trước</span>
+                </div>
+                <div class="flex items-center gap-1 mb-2">
+                  <i class="fas fa-star text-yellow-500 text-xs"></i>
+                  <i class="fas fa-star text-yellow-500 text-xs"></i>
+                  <i class="fas fa-star text-yellow-500 text-xs"></i>
+                  <i class="fas fa-star text-yellow-500 text-xs"></i>
+                  <i class="fas fa-star text-yellow-500 text-xs"></i>
+                </div>
+                <p class="text-sm text-gray-700 leading-relaxed">Rất tốt! Nhân viên chăm sóc tận tình, thú cưng của tôi rất hài lòng.</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Review 2 -->
+          <div class="border-b pb-4 last:border-b-0 transition-all duration-200 hover:bg-gray-50 -mx-2 px-2 py-2 rounded-lg">
+            <div class="flex items-start gap-3">
+              <div class="w-10 h-10 rounded-full bg-gradient-to-br from-blue-500 to-blue-600 text-white flex items-center justify-center font-bold text-sm flex-shrink-0 transition-all duration-200 hover:scale-110 hover:shadow-lg">
+                T
+              </div>
+              <div class="flex-1 min-w-0">
+                <div class="flex items-center justify-between gap-2 mb-1">
+                  <p class="font-semibold text-dark">Thành</p>
+                  <span class="text-xs text-gray-500 whitespace-nowrap">5 ngày trước</span>
+                </div>
+                <div class="flex items-center gap-1 mb-2">
+                  <i class="fas fa-star text-yellow-500 text-xs"></i>
+                  <i class="fas fa-star text-yellow-500 text-xs"></i>
+                  <i class="fas fa-star text-yellow-500 text-xs"></i>
+                  <i class="fas fa-star text-yellow-500 text-xs"></i>
+                  <i class="far fa-star text-gray-300 text-xs"></i>
+                </div>
+                <p class="text-sm text-gray-700 leading-relaxed">Cắt tỉa rất chuyên nghiệp, kỹ thuật viên có tay nghề cao.</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Review 3 -->
+          <div class="border-b pb-4 last:border-b-0 transition-all duration-200 hover:bg-gray-50 -mx-2 px-2 py-2 rounded-lg">
+            <div class="flex items-start gap-3">
+              <div class="w-10 h-10 rounded-full bg-gradient-to-br from-pink-500 to-pink-600 text-white flex items-center justify-center font-bold text-sm flex-shrink-0 transition-all duration-200 hover:scale-110 hover:shadow-lg">
+                H
+              </div>
+              <div class="flex-1 min-w-0">
+                <div class="flex items-center justify-between gap-2 mb-1">
+                  <p class="font-semibold text-dark">Hương</p>
+                  <span class="text-xs text-gray-500 whitespace-nowrap">1 tuần trước</span>
+                </div>
+                <div class="flex items-center gap-1 mb-2">
+                  <i class="fas fa-star text-yellow-500 text-xs"></i>
+                  <i class="fas fa-star text-yellow-500 text-xs"></i>
+                  <i class="fas fa-star text-yellow-500 text-xs"></i>
+                  <i class="fas fa-star text-yellow-500 text-xs"></i>
+                  <i class="fas fa-star text-yellow-500 text-xs"></i>
+                </div>
+                <p class="text-sm text-gray-700 leading-relaxed">Luôn hài lòng mỗi lần ghé. Dịch vụ chất lượng, giá cả hợp lý.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- View All Button -->
+        <button onclick="openAllReviewsModal()" class="w-full py-2.5 text-sm font-medium text-brand hover:text-brandDark border border-brand/30 rounded-lg hover:bg-brand/5 transition-all duration-200 hover:border-brand/50 hover:scale-105 active:scale-95 hover:shadow-md">
+          Xem tất cả đánh giá
+        </button>
+      </div>
+
+    </div>
+  </main>
+
+  <!-- MODAL -->
+  <div id="modal"
+    class="fixed inset-0 bg-black/40 hidden items-center justify-center z-50 transition-opacity duration-300">
+    <div class="bg-white rounded-xl w-full max-w-md p-6 transform transition-all duration-300 scale-95 opacity-0" id="modalContent">
+      <h3 class="text-xl font-semibold mb-4" id="modalTitle">Thêm dịch vụ</h3>
+
+      <form id="serviceForm" class="space-y-4">
+        <div>
+          <label class="block text-sm font-medium text-gray-700 mb-1">Danh mục</label>
+          <select id="serviceCategory" class="w-full border rounded-lg px-4 py-2 focus:outline-none focus:ring-2 focus:ring-brand focus:border-transparent transition-all duration-200">
+            <option value="Tắm và vệ sinh">Tắm và vệ sinh</option>
+            <option value="Cắt tỉa">Cắt tỉa</option>
+            <option value="Chăm sóc móng">Chăm sóc móng</option>
+            <option value="Nhuộm">Nhuộm</option>
+          </select>
+        </div>
+        
+        <div>
+          <label class="block text-sm font-medium text-gray-700 mb-1">Tên dịch vụ</label>
+          <input type="text" id="serviceName" placeholder="Nhập tên dịch vụ" 
+            class="w-full border rounded-lg px-4 py-2 focus:outline-none focus:ring-2 focus:ring-brand focus:border-transparent transition-all duration-200 hover:border-brand">
+        </div>
+        
+        <div>
+          <label class="block text-sm font-medium text-gray-700 mb-1">Giá (VNĐ)</label>
+          <input type="number" id="servicePrice" placeholder="Nhập giá dịch vụ" 
+            class="w-full border rounded-lg px-4 py-2 focus:outline-none focus:ring-2 focus:ring-brand focus:border-transparent transition-all duration-200 hover:border-brand">
+        </div>
+        
+        <div>
+          <label class="block text-sm font-medium text-gray-700 mb-1">Trạng thái</label>
+          <select id="serviceStatus" class="w-full border rounded-lg px-4 py-2 focus:outline-none focus:ring-2 focus:ring-brand focus:border-transparent transition-all duration-200">
+            <option value="Đang bán">Đang bán</option>
+            <option value="Tạm ngưng">Tạm ngưng</option>
+          </select>
+        </div>
+      </form>
+
+      <div class="flex justify-end gap-3 mt-6">
+        <button type="button" onclick="closeModal()" 
+          class="px-4 py-2 border rounded-lg hover:bg-gray-50 transition-all duration-200 hover:scale-105 active:scale-95">
+          Hủy
+        </button>
+        <button type="button" onclick="saveService()" 
+          class="px-4 py-2 bg-brand text-white rounded-lg hover:bg-brandDark transition-all duration-200 hover:scale-105 hover:shadow-lg active:scale-95">
+          Lưu
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ALL REVIEWS MODAL -->
+  <div id="allReviewsModal"
+    class="fixed inset-0 bg-black/40 hidden items-center justify-center z-50 transition-opacity duration-300">
+    <div class="bg-white rounded-xl w-full max-w-3xl max-h-[90vh] p-6 transform transition-all duration-300 scale-95 opacity-0 flex flex-col" id="allReviewsModalContent">
+      <div class="flex items-center justify-between mb-6">
+        <h3 class="text-2xl font-bold text-dark">Tất cả đánh giá</h3>
+        <button onclick="closeAllReviewsModal()" 
+          class="text-gray-400 hover:text-black transition-all duration-200 hover:scale-110 hover:rotate-90 active:scale-95 w-8 h-8 flex items-center justify-center rounded-full hover:bg-gray-100">
+          <i class="fas fa-times"></i>
+        </button>
+      </div>
+
+      <!-- Overall Stats -->
+      <div class="bg-cream rounded-xl p-4 mb-6">
+        <div class="flex items-center justify-between">
+          <div class="text-center">
+            <div class="text-5xl font-bold text-dark mb-2">4.8</div>
+            <div class="flex items-center justify-center gap-1 text-yellow-500 mb-2">
+              <i class="fas fa-star"></i>
+              <i class="fas fa-star"></i>
+              <i class="fas fa-star"></i>
+              <i class="fas fa-star"></i>
+              <i class="fas fa-star-half-alt"></i>
+            </div>
+            <p class="text-sm text-gray-600">Dựa trên <span class="font-semibold text-dark">8 đánh giá</span></p>
+          </div>
+          <div class="flex-1 ml-8">
+            <div class="space-y-2">
+              <div class="flex items-center gap-3 text-sm">
+                <span class="w-12 text-gray-600">5★</span>
+                <div class="flex-1 h-3 bg-gray-200 rounded-full overflow-hidden">
+                  <div class="h-full bg-yellow-500 rounded-full" style="width: 62.5%"></div>
+                </div>
+                <span class="w-8 text-gray-500 font-semibold">5</span>
+              </div>
+              <div class="flex items-center gap-3 text-sm">
+                <span class="w-12 text-gray-600">4★</span>
+                <div class="flex-1 h-3 bg-gray-200 rounded-full overflow-hidden">
+                  <div class="h-full bg-yellow-500 rounded-full" style="width: 25%"></div>
+                </div>
+                <span class="w-8 text-gray-500 font-semibold">2</span>
+              </div>
+              <div class="flex items-center gap-3 text-sm">
+                <span class="w-12 text-gray-600">3★</span>
+                <div class="flex-1 h-3 bg-gray-200 rounded-full overflow-hidden">
+                  <div class="h-full bg-gray-300 rounded-full" style="width: 12.5%"></div>
+                </div>
+                <span class="w-8 text-gray-500 font-semibold">1</span>
+              </div>
+              <div class="flex items-center gap-3 text-sm">
+                <span class="w-12 text-gray-600">2★</span>
+                <div class="flex-1 h-3 bg-gray-200 rounded-full overflow-hidden">
+                  <div class="h-full bg-gray-300 rounded-full" style="width: 0%"></div>
+                </div>
+                <span class="w-8 text-gray-500 font-semibold">0</span>
+              </div>
+              <div class="flex items-center gap-3 text-sm">
+                <span class="w-12 text-gray-600">1★</span>
+                <div class="flex-1 h-3 bg-gray-200 rounded-full overflow-hidden">
+                  <div class="h-full bg-gray-300 rounded-full" style="width: 0%"></div>
+                </div>
+                <span class="w-8 text-gray-500 font-semibold">0</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Reviews List -->
+      <div class="flex-1 overflow-y-auto pr-2 space-y-4" id="allReviewsList">
+        <!-- Reviews will be populated by JavaScript -->
+      </div>
+    </div>
+  </div>
+
+  <script>
+    let isEditMode = false;
+    let currentServiceId = null;
+
+    function openModal() {
+      isEditMode = false;
+      currentServiceId = null;
+      const modal = document.getElementById("modal");
+      const modalContent = document.getElementById("modalContent");
+      const form = document.getElementById("serviceForm");
+      
+      // Reset form
+      document.getElementById("modalTitle").textContent = "Thêm dịch vụ";
+      document.getElementById("serviceName").value = "";
+      document.getElementById("servicePrice").value = "";
+      document.getElementById("serviceCategory").value = "Tắm và vệ sinh";
+      document.getElementById("serviceStatus").value = "Đang bán";
+      
+      modal.classList.remove("hidden");
+      modal.classList.add("flex");
+      
+      // Trigger animation
+      setTimeout(() => {
+        modalContent.classList.remove("scale-95", "opacity-0");
+        modalContent.classList.add("scale-100", "opacity-100");
+      }, 10);
+    }
+
+    function openEditModal(serviceName, servicePrice, category) {
+      isEditMode = true;
+      const modal = document.getElementById("modal");
+      const modalContent = document.getElementById("modalContent");
+      
+      // Fill form with service data
+      document.getElementById("modalTitle").textContent = "Chỉnh sửa dịch vụ";
+      document.getElementById("serviceName").value = serviceName;
+      document.getElementById("servicePrice").value = servicePrice;
+      document.getElementById("serviceCategory").value = category;
+      document.getElementById("serviceStatus").value = "Đang bán";
+      
+      modal.classList.remove("hidden");
+      modal.classList.add("flex");
+      
+      // Trigger animation
+      setTimeout(() => {
+        modalContent.classList.remove("scale-95", "opacity-0");
+        modalContent.classList.add("scale-100", "opacity-100");
+      }, 10);
+    }
+
+    function closeModal() {
+      const modal = document.getElementById("modal");
+      const modalContent = document.getElementById("modalContent");
+      
+      modalContent.classList.remove("scale-100", "opacity-100");
+      modalContent.classList.add("scale-95", "opacity-0");
+      
+      setTimeout(() => {
+        modal.classList.add("hidden");
+        modal.classList.remove("flex");
+      }, 300);
+    }
+
+    function saveService() {
+      const name = document.getElementById("serviceName").value;
+      const price = document.getElementById("servicePrice").value;
+      const category = document.getElementById("serviceCategory").value;
+      const status = document.getElementById("serviceStatus").value;
+      
+      if (!name || !price) {
+        alert("Vui lòng điền đầy đủ thông tin!");
+        return;
+      }
+      
+      // Here you would typically send data to server
+      if (isEditMode) {
+        console.log("Cập nhật dịch vụ:", { name, price, category, status });
+        alert("Đã cập nhật dịch vụ thành công!");
+      } else {
+        console.log("Thêm dịch vụ mới:", { name, price, category, status });
+        alert("Đã thêm dịch vụ mới thành công!");
+      }
+      
+      closeModal();
+      // In a real app, you would refresh the service list here
+    }
+
+    // Close modal when clicking outside
+    document.getElementById("modal").addEventListener("click", function(e) {
+      if (e.target === this) {
+        closeModal();
+      }
+    });
+  </script>
+
+  <script>
+  function toggleSidebar() {
+    document.getElementById("sidebar").classList.toggle("-translate-x-full");
+    document.getElementById("sidebarOverlay").classList.toggle("hidden");
+  }
+
+  // All Reviews Data
+  const allReviews = [
+    {
+      name: "Minh Anh",
+      avatar: "MA",
+      avatarColor: "from-brand to-brandDark",
+      rating: 5,
+      date: "2 ngày trước",
+      comment: "Rất tốt! Nhân viên chăm sóc tận tình, thú cưng của tôi rất hài lòng."
+    },
+    {
+      name: "Thành",
+      avatar: "T",
+      avatarColor: "from-blue-500 to-blue-600",
+      rating: 4,
+      date: "5 ngày trước",
+      comment: "Cắt tỉa rất chuyên nghiệp, kỹ thuật viên có tay nghề cao."
+    },
+    {
+      name: "Hương",
+      avatar: "H",
+      avatarColor: "from-pink-500 to-pink-600",
+      rating: 5,
+      date: "1 tuần trước",
+      comment: "Luôn hài lòng mỗi lần ghé. Dịch vụ chất lượng, giá cả hợp lý."
+    },
+    {
+      name: "Văn Đức",
+      avatar: "VD",
+      avatarColor: "from-green-500 to-green-600",
+      rating: 5,
+      date: "2 tuần trước",
+      comment: "Không gian sạch sẽ, nhân viên thân thiện. Thú cưng của tôi rất thích đến đây."
+    },
+    {
+      name: "Lan Anh",
+      avatar: "LA",
+      avatarColor: "from-purple-500 to-purple-600",
+      rating: 4,
+      date: "3 tuần trước",
+      comment: "Dịch vụ tốt, giá cả phải chăng. Sẽ quay lại lần sau."
+    },
+    {
+      name: "Hoàng",
+      avatar: "H",
+      avatarColor: "from-orange-500 to-orange-600",
+      rating: 5,
+      date: "1 tháng trước",
+      comment: "Rất hài lòng với dịch vụ nhuộm. Màu sắc đẹp và bền."
+    },
+    {
+      name: "Mai",
+      avatar: "M",
+      avatarColor: "from-teal-500 to-teal-600",
+      rating: 3,
+      date: "1 tháng trước",
+      comment: "Dịch vụ ổn nhưng cần cải thiện thời gian chờ đợi."
+    },
+    {
+      name: "Quang",
+      avatar: "Q",
+      avatarColor: "from-indigo-500 to-indigo-600",
+      rating: 5,
+      date: "1 tháng trước",
+      comment: "Tuyệt vời! Nhân viên chuyên nghiệp, thú cưng được chăm sóc rất tốt."
+    }
+  ];
+
+  function renderStars(rating) {
+    let starsHTML = '';
+    for (let i = 1; i <= 5; i++) {
+      if (i <= rating) {
+        starsHTML += '<i class="fas fa-star text-yellow-500 text-sm"></i>';
+      } else {
+        starsHTML += '<i class="far fa-star text-gray-300 text-sm"></i>';
+      }
+    }
+    return starsHTML;
+  }
+
+  function openAllReviewsModal() {
+    const modal = document.getElementById("allReviewsModal");
+    const modalContent = document.getElementById("allReviewsModalContent");
+    const reviewsList = document.getElementById("allReviewsList");
+    
+    // Render all reviews
+    reviewsList.innerHTML = allReviews.map(review => `
+      <div class="border-b pb-4 last:border-b-0 transition-all duration-200 hover:bg-gray-50 -mx-2 px-2 py-2 rounded-lg">
+        <div class="flex items-start gap-3">
+          <div class="w-12 h-12 rounded-full bg-gradient-to-br ${review.avatarColor} text-white flex items-center justify-center font-bold text-sm flex-shrink-0 transition-all duration-200 hover:scale-110 hover:shadow-lg">
+            ${review.avatar}
+          </div>
+          <div class="flex-1 min-w-0">
+            <div class="flex items-center justify-between gap-2 mb-1">
+              <p class="font-semibold text-dark">${review.name}</p>
+              <span class="text-xs text-gray-500 whitespace-nowrap">${review.date}</span>
+            </div>
+            <div class="flex items-center gap-1 mb-2">
+              ${renderStars(review.rating)}
+            </div>
+            <p class="text-sm text-gray-700 leading-relaxed">${review.comment}</p>
+          </div>
+        </div>
+      </div>
+    `).join('');
+    
+    modal.classList.remove("hidden");
+    modal.classList.add("flex");
+    
+    // Trigger animation
+    setTimeout(() => {
+      modalContent.classList.remove("scale-95", "opacity-0");
+      modalContent.classList.add("scale-100", "opacity-100");
+    }, 10);
+  }
+
+  function closeAllReviewsModal() {
+    const modal = document.getElementById("allReviewsModal");
+    const modalContent = document.getElementById("allReviewsModalContent");
+    
+    modalContent.classList.remove("scale-100", "opacity-100");
+    modalContent.classList.add("scale-95", "opacity-0");
+    
+    setTimeout(() => {
+      modal.classList.add("hidden");
+      modal.classList.remove("flex");
+    }, 300);
+  }
+
+  // Close modal when clicking outside
+  document.getElementById("allReviewsModal")?.addEventListener("click", function(e) {
+    if (e.target === this) {
+      closeAllReviewsModal();
+    }
+  });
+  </script>
+
+  <!-- Link với notifications.js -->
+  <script src="js/notifications.js"></script>
+
+</body>
+
+</html>

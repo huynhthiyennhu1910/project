@@ -1,0 +1,951 @@
+/* CSS cho giao diện Card (Trang Blog List) */
+.line-clamp-2 {
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+.line-clamp-3 {
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+/* Thanh cuộn tùy chỉnh */
+::-webkit-scrollbar {
+    width: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: #FDFBF7;
+}
+
+::-webkit-scrollbar-thumb {
+    background: #e5e7eb;
+    border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: #D97706;
+}
+
+/* Sidebar trượt theo khi cuộn */
+.sidebar-sticky {
+    position: -webkit-sticky;
+    position: sticky;
+    top: 100px;
+    height: fit-content;
+}
+
+/* Hiệu ứng hover danh mục */
+.category-item {
+    transition: all 0.3s ease;
+}
+
+.category-item:hover {
+    transform: translateX(8px);
+}
+
+/* Tinh chỉnh input tìm kiếm */
+input[type="search"]::-webkit-search-decoration,
+input[type="search"]::-webkit-search-cancel-button,
+input[type="search"]::-webkit-search-results-button,
+input[type="search"]::-webkit-search-results-decoration {
+    display: none;
+}
+
+/* CSS cho nội dung chi tiết (Trang Blog Detail) */
+.prose p {
+    margin-bottom: 1.5rem;
+    line-height: 1.8;
+    color: #4b5563;
+}
+
+.prose h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.8rem;
+    font-weight: 700;
+    color: #3F2212;
+    margin-top: 2.5rem;
+    margin-bottom: 1rem;
+}
+
+.prose h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: #3F2212;
+    margin-top: 2rem;
+    margin-bottom: 0.75rem;
+}
+
+.prose ul {
+    list-style-type: disc;
+    padding-left: 1.5rem;
+    margin-bottom: 1.5rem;
+}
+
+.prose img {
+    border-radius: 1rem;
+    margin-top: 2rem;
+    margin-bottom: 2rem;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+}
+
+.prose blockquote {
+    border-left: 4px solid #D97706;
+    padding-left: 1rem;
+    font-style: italic;
+    color: #666;
+    margin: 2rem 0;
+    background-color: #fffbeb;
+    padding: 1rem;
+    border-radius: 0 0.5rem 0.5rem 0;
+}
+
+/* CSS cho trang Booking Time & Confirm */
+/* Ẩn thanh cuộn */
+.hide-scrollbar::-webkit-scrollbar {
+    display: none;
+}
+
+.hide-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+}
+
+/* Hiệu ứng hover với icon chân mèo */
+.paw-hover {
+    position: relative;
+    overflow: hidden;
+    transition: transform 0.12s ease, box-shadow 0.12s ease;
+}
+
+.paw-hover::after {
+    content: "\f1b0";
+    font-family: "Font Awesome 6 Free";
+    font-weight: 900;
+    position: absolute;
+    right: 12px;
+    bottom: 12px;
+    color: rgba(217, 119, 6, 0.32);
+    font-size: 26px;
+    transform: scale(0.6);
+    opacity: 0;
+    transition: opacity 0.15s ease, transform 0.15s ease;
+    pointer-events: none;
+    filter: none;
+}
+
+.paw-hover:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 6px 16px -12px rgba(178, 161, 6, 0.12);
+}
+
+.paw-hover:hover::after {
+    opacity: 1;
+    transform: scale(1);
+}
+
+/* Hiệu ứng sparkle khi hover */
+.paw-trail::before {
+    content: "\f1b0";
+    font-family: "Font Awesome 6 Free";
+    font-weight: 900;
+    position: absolute;
+    left: 14px;
+    top: 10px;
+    color: rgba(217, 119, 6, 0.28);
+    font-size: 18px;
+    opacity: 0;
+    transform: translateY(6px) scale(0.8);
+    transition: opacity 0.15s ease;
+    pointer-events: none;
+}
+
+.paw-trail:hover::before {
+    opacity: 1;
+    animation: paw-pop 0.45s ease forwards;
+}
+
+@keyframes paw-pop {
+    0% {
+        opacity: 0;
+        transform: translateY(6px) scale(0.75);
+    }
+    50% {
+        opacity: 0.8;
+        transform: translateY(-2px) scale(1);
+    }
+    100% {
+        opacity: 0;
+        transform: translateY(-8px) scale(0.9);
+    }
+}
+
+/* Icon chân mèo khi đã chọn */
+.stamp-paw {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    color: #d97706;
+    font-weight: 600;
+}
+
+.stamp-paw i {
+    opacity: 0.9;
+}
+
+.stamp-animate {
+    animation: stamp-pop 0.45s ease;
+}
+
+@keyframes stamp-pop {
+    0% {
+        transform: scale(0.7) rotate(-6deg);
+        opacity: 0;
+    }
+    50% {
+        transform: scale(1.06) rotate(2deg);
+        opacity: 1;
+    }
+    100% {
+        transform: scale(1) rotate(0deg);
+        opacity: 1;
+    }
+}
+
+/* Hiệu ứng phóng to hình ảnh khi hover */
+.image-zoom-container {
+    position: relative;
+    overflow: hidden;
+    border-radius: inherit;
+}
+
+.image-zoom {
+    transition: transform 0.5s ease, opacity 0.3s ease;
+    will-change: transform;
+}
+
+.image-zoom-container:hover .image-zoom {
+    transform: scale(1.1);
+}
+
+/* Hiệu ứng phóng to hình ảnh trong stores-detail.html */
+.store-gallery-grid {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 1rem;
+}
+
+.store-gallery-item {
+    position: relative;
+}
+
+.store-gallery-container {
+    position: relative;
+    overflow: hidden !important;
+    border-radius: 0.75rem !important;
+    cursor: pointer;
+    background-color: #f9fafb;
+    width: 100%;
+    height: 100%;
+    border: 4px solid #d1d5db !important;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 
+                0 2px 4px -1px rgba(0, 0, 0, 0.06);
+}
+
+.store-gallery-container.border-4 {
+    border-width: 4px !important;
+    border-style: solid !important;
+}
+
+.store-gallery-image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    border-radius: inherit;
+}
+
+#galleryModal .store-gallery-container {
+    border-radius: 0.5rem;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+#galleryModal .store-gallery-image {
+    max-height: 80vh;
+    max-width: 100%;
+    object-fit: cover;
+}
+
+/* Hiệu ứng phóng to hình ảnh trong stores.html */
+.store-card-image-container {
+    position: relative;
+    overflow: hidden;
+}
+
+.store-card-image {
+    transition: transform 0.6s ease;
+    will-change: transform;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+.store-card-image-container:hover .store-card-image {
+    transform: scale(1.12);
+}
+
+/* Hiệu ứng phóng to hình ảnh trong trang đặt lịch */
+.booking-store-image-container {
+    position: relative;
+    overflow: hidden;
+    border-radius: inherit;
+}
+
+.booking-store-image {
+    transition: transform 0.4s ease;
+    will-change: transform;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.booking-store-image-container:hover .booking-store-image {
+    transform: scale(1.2);
+}
+
+/* Hiệu ứng hover cho hình ảnh trong phần giới thiệu spa */
+.spa-intro-image-container {
+    position: relative;
+    overflow: hidden;
+    border-radius: inherit;
+    z-index: 0;
+}
+
+.spa-intro-image {
+    transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+    will-change: transform;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transform: scale(1);
+}
+
+.group:hover .spa-intro-image-container .spa-intro-image,
+.group:hover .spa-intro-image,
+div.group:hover img.spa-intro-image {
+    transform: scale(1.15);
+}
+
+.spa-intro-image-container:hover .spa-intro-image {
+    transform: scale(1.15);
+}
+
+/* Hiệu ứng hover cho card cửa hàng trong trang danh sách yêu thích */
+.favorite-store-card {
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    cursor: pointer;
+}
+
+.favorite-store-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 20px 40px -10px rgba(0, 0, 0, 0.15);
+    border-color: rgba(217, 119, 6, 0.3);
+}
+
+.favorite-store-image-container {
+    position: relative;
+    overflow: hidden;
+    border-radius: 0.75rem 0.75rem 0 0;
+}
+
+.favorite-store-image {
+    transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1),
+                filter 0.4s ease;
+    will-change: transform;
+    display: block;
+}
+
+.favorite-store-card:hover .favorite-store-image {
+    transform: scale(1.1);
+    filter: brightness(1.05);
+}
+
+.favorite-store-image-container::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: linear-gradient(to bottom, rgba(0, 0, 0, 0) 0%, rgba(0, 0, 0, 0.05) 100%);
+    opacity: 0;
+    transition: opacity 0.4s ease;
+    pointer-events: none;
+    z-index: 1;
+}
+
+.favorite-store-card:hover .favorite-store-image-container::after {
+    opacity: 1;
+}
+
+/* Logic cho footer trên desktop */
+@media (min-width: 1024px) {
+    .footer-content {
+        display: block !important;
+        opacity: 1 !important;
+        height: auto !important;
+        margin-top: 1.5rem;
+        pointer-events: auto;
+    }
+    .footer-arrow {
+        display: none !important;
+    }
+    .footer-heading {
+        pointer-events: none !important;
+        cursor: default !important;
+        justify-content: flex-start !important;
+    }
+    .footer-col {
+        border-bottom: none !important;
+        margin-bottom: 0 !important;
+        padding-bottom: 0 !important;
+    }
+}
+
+/* Hiệu ứng cho voucher banner */
+.voucher-banner {
+    position: relative;
+    overflow: hidden;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.voucher-banner:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+}
+
+.voucher-bg-circle-1,
+.voucher-bg-circle-2 {
+    animation: float 6s ease-in-out infinite;
+}
+
+@keyframes float {
+    0%, 100% {
+        transform: translate(0, 0) scale(1);
+        opacity: 0.3;
+    }
+    50% {
+        transform: translate(10px, -10px) scale(1.1);
+        opacity: 0.5;
+    }
+}
+
+@keyframes spin-slow {
+    from {
+        transform: rotate(0deg);
+    }
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+.animate-spin-slow {
+    animation: spin-slow 8s linear infinite;
+}
+
+.voucher-discount-box {
+    position: relative;
+    overflow: hidden;
+}
+
+.voucher-discount-box::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background: linear-gradient(
+        45deg,
+        transparent,
+        rgba(255, 255, 255, 0.1),
+        transparent
+    );
+    transform: rotate(45deg);
+    transition: all 0.6s;
+    opacity: 0;
+}
+
+.voucher-banner:hover .voucher-discount-box::before {
+    animation: shine 1.5s ease-in-out;
+}
+
+@keyframes shine {
+    0% {
+        opacity: 0;
+        transform: translateX(-100%) translateY(-100%) rotate(45deg);
+    }
+    50% {
+        opacity: 1;
+    }
+    100% {
+        opacity: 0;
+        transform: translateX(100%) translateY(100%) rotate(45deg);
+    }
+}
+
+@keyframes pulse-glow {
+    0%, 100% {
+        opacity: 0.15;
+        transform: scale(1);
+    }
+    50% {
+        opacity: 0.25;
+        transform: scale(1.05);
+    }
+}
+
+.voucher-bg-circle-1,
+.voucher-bg-circle-2 {
+    animation: float 6s ease-in-out infinite, pulse-glow 3s ease-in-out infinite;
+}
+
+@media (max-width: 768px) {
+    .voucher-banner {
+        margin-bottom: 1rem;
+    }
+    
+    .voucher-discount-box {
+        width: 100%;
+        margin-top: 1rem;
+    }
+}
+
+/* Styling cho voucher tag trên store card */
+.voucher-tag-store {
+    position: absolute !important;
+    background: linear-gradient(135deg, #FFB703 0%, #FFE08A 100%) !important;
+    box-shadow: 0 4px 12px rgba(255, 183, 3, 0.4), 0 2px 4px rgba(0, 0, 0, 0.1) !important;
+    border: 2px solid rgba(255, 255, 255, 0.3);
+    backdrop-filter: blur(4px);
+    animation: voucherTagGlow 2s ease-in-out infinite;
+}
+
+.voucher-tag-store:hover {
+    box-shadow: 0 6px 16px rgba(255, 183, 3, 0.5), 0 4px 8px rgba(0, 0, 0, 0.15) !important;
+    transform: scale(1.05) translateY(-2px);
+}
+
+@keyframes voucherTagGlow {
+    0%, 100% {
+        box-shadow: 0 4px 12px rgba(255, 183, 3, 0.4), 0 2px 4px rgba(0, 0, 0, 0.1);
+    }
+    50% {
+        box-shadow: 0 4px 16px rgba(255, 183, 3, 0.6), 0 2px 6px rgba(0, 0, 0, 0.15);
+    }
+}
+
+.voucher-tag-store span {
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.2);
+    letter-spacing: 0.025em;
+}
+
+.voucher-tag-store i {
+    filter: drop-shadow(0 1px 1px rgba(0, 0, 0, 0.1));
+}
+
+/* Hiệu ứng cho homepage voucher banner */
+.homepage-voucher-banner {
+    position: relative;
+    overflow: hidden;
+    animation: homepageVoucherEntrance 0.8s ease-out;
+}
+
+@keyframes homepageVoucherEntrance {
+    0% {
+        opacity: 0;
+        transform: translateY(30px) scale(0.95);
+    }
+    100% {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+.homepage-voucher-banner:hover {
+    transform: translateY(-4px) scale(1.01);
+    box-shadow: 0 25px 50px rgba(249, 115, 22, 0.3);
+}
+
+.voucher-bg-circle-1,
+.voucher-bg-circle-2,
+.voucher-bg-circle-3 {
+    animation: voucherFloat 6s ease-in-out infinite;
+}
+
+@keyframes voucherFloat {
+    0%, 100% {
+        transform: translate(0, 0) scale(1);
+        opacity: 0.3;
+    }
+    50% {
+        transform: translate(15px, -15px) scale(1.15);
+        opacity: 0.5;
+    }
+}
+
+@keyframes spin-slow {
+    from {
+        transform: rotate(0deg);
+    }
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+.animate-spin-slow {
+    animation: spin-slow 10s linear infinite;
+}
+
+.homepage-voucher-badge {
+    transition: all 0.3s ease;
+}
+
+.homepage-voucher-badge:hover {
+    background: rgba(255, 255, 255, 0.35) !important;
+    box-shadow: 0 4px 12px rgba(255, 255, 255, 0.3);
+}
+
+.homepage-voucher-title {
+    animation: fadeInUp 0.8s ease-out 0.2s both;
+}
+
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.homepage-voucher-code {
+    transition: all 0.3s ease;
+    position: relative;
+    overflow: hidden;
+}
+
+.homepage-voucher-code::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+    transition: left 0.5s;
+}
+
+.homepage-voucher-banner:hover .homepage-voucher-code::before {
+    left: 100%;
+}
+
+.homepage-voucher-banner:hover .homepage-voucher-code {
+    background: rgba(255, 255, 255, 0.3);
+    transform: scale(1.05);
+}
+
+.homepage-voucher-discount {
+    position: relative;
+    overflow: hidden;
+}
+
+.homepage-voucher-discount::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background: linear-gradient(
+        45deg,
+        transparent,
+        rgba(255, 255, 255, 0.15),
+        transparent
+    );
+    transform: rotate(45deg);
+    transition: all 0.6s;
+    opacity: 0;
+}
+
+.homepage-voucher-banner:hover .homepage-voucher-discount::before {
+    animation: shine 1.5s ease-in-out;
+}
+
+@keyframes shine {
+    0% {
+        opacity: 0;
+        transform: translateX(-100%) translateY(-100%) rotate(45deg);
+    }
+    50% {
+        opacity: 1;
+    }
+    100% {
+        opacity: 0;
+        transform: translateX(100%) translateY(100%) rotate(45deg);
+    }
+}
+
+.homepage-voucher-value {
+    animation: numberPop 0.6s ease-out 0.4s both;
+    display: inline-block;
+}
+
+@keyframes numberPop {
+    0% {
+        opacity: 0;
+        transform: scale(0.5) rotate(-10deg);
+    }
+    50% {
+        transform: scale(1.1) rotate(5deg);
+    }
+    100% {
+        opacity: 1;
+        transform: scale(1) rotate(0deg);
+    }
+}
+
+.homepage-voucher-banner:hover .homepage-voucher-value {
+    animation: numberBounce 0.6s ease-in-out;
+}
+
+@keyframes numberBounce {
+    0%, 100% {
+        transform: scale(1);
+    }
+    50% {
+        transform: scale(1.15) rotate(5deg);
+    }
+}
+
+.homepage-voucher-banner::after {
+    content: '';
+    position: absolute;
+    inset: -2px;
+    background: linear-gradient(135deg, rgba(249, 115, 22, 0.5), rgba(251, 191, 36, 0.5));
+    border-radius: inherit;
+    opacity: 0;
+    z-index: -1;
+    filter: blur(10px);
+    transition: opacity 0.3s;
+}
+
+.homepage-voucher-banner:hover::after {
+    opacity: 1;
+    animation: pulseGlow 2s ease-in-out infinite;
+}
+
+@keyframes pulseGlow {
+    0%, 100% {
+        opacity: 0.5;
+        transform: scale(1);
+    }
+    50% {
+        opacity: 0.8;
+        transform: scale(1.02);
+    }
+}
+
+/* CSS cho trang My Account */
+:root {
+  --brand: #D97706;
+  --brand-light: #FFFBEB;
+  --brand-dark: #92400E;
+  --accent: #059669;
+  --dark: #3F2212;
+  --slate: #1F2937;
+  --cream: #FDFBF7;
+  --paper: #F3F4F6;
+}
+
+body {
+  font-family: "Plus Jakarta Sans", sans-serif;
+}
+
+.font-sans {
+  font-family: "Plus Jakarta Sans", sans-serif !important;
+}
+
+.font-serif {
+  font-family: "Playfair Display", serif !important;
+}
+
+/* Tailwind Custom Utilities */
+@layer utilities {
+  .bg-brand { background-color: #D97706 !important; }
+  .bg-brandLight { background-color: #FFFBEB !important; }
+  .bg-brandDark { background-color: #92400E !important; }
+  .bg-dark { background-color: #3F2212 !important; }
+  .bg-cream { background-color: #FDFBF7 !important; }
+  
+  .text-brand { color: #D97706 !important; }
+  .text-brandLight { color: #FFFBEB !important; }
+  .text-brandDark { color: #92400E !important; }
+  .text-dark { color: #3F2212 !important; }
+  
+  .border-brand { border-color: #D97706 !important; }
+  
+  .hover\:bg-brand:hover { background-color: #D97706 !important; }
+  .hover\:bg-brandDark:hover { background-color: #92400E !important; }
+  .hover\:text-brand:hover { color: #D97706 !important; }
+  .hover\:text-brandDark:hover { color: #92400E !important; }
+  
+  .focus\:border-brand:focus { border-color: #D97706 !important; }
+  .focus\:ring-brand:focus { --tw-ring-color: #D97706 !important; }
+  
+  .bg-brand\/10 { background-color: rgba(217, 119, 6, 0.1) !important; }
+  .bg-brand\/5 { background-color: rgba(217, 119, 6, 0.05) !important; }
+  .bg-cream\/50 { background-color: rgba(253, 251, 247, 0.5) !important; }
+  .bg-cream\/80 { background-color: rgba(253, 251, 247, 0.8) !important; }
+  
+  .bg-gradient-to-tr { background-image: linear-gradient(to top right, var(--tw-gradient-stops)) !important; }
+  .bg-gradient-to-r { background-image: linear-gradient(to right, var(--tw-gradient-stops)) !important; }
+  .bg-gradient-to-br { background-image: linear-gradient(to bottom right, var(--tw-gradient-stops)) !important; }
+  
+  .from-brand { 
+    --tw-gradient-from: #D97706; 
+    --tw-gradient-to: rgba(217, 119, 6, 0);
+    --tw-gradient-stops: var(--tw-gradient-from), var(--tw-gradient-to) !important; 
+  }
+  .to-brandDark { --tw-gradient-to: #92400E !important; }
+  .from-orange-400 { 
+    --tw-gradient-from: #fb923c; 
+    --tw-gradient-to: rgba(251, 146, 60, 0);
+    --tw-gradient-stops: var(--tw-gradient-from), var(--tw-gradient-to) !important; 
+  }
+  .to-orange-600 { --tw-gradient-to: #ea580c !important; }
+  
+  .shadow-brand\/30 { --tw-shadow-color: rgba(217, 119, 6, 0.3); box-shadow: var(--tw-shadow-colored) !important; }
+  .shadow-soft { box-shadow: 0 20px 40px -15px rgba(0, 0, 0, 0.05) !important; }
+  .shadow-glow { box-shadow: 0 0 30px rgba(217, 119, 6, 0.4) !important; }
+  .shadow-2xl { box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25) !important; }
+  .shadow-lg { box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05) !important; }
+  
+  .peer-checked\:bg-brand:checked { background-color: #D97706 !important; }
+}
+
+.tab-content {
+  display: block;
+}
+
+.tab-content.hidden {
+  display: none;
+}
+
+.peer:checked ~ div {
+  background-color: #D97706 !important;
+}
+
+.peer:checked ~ div::after {
+  transform: translateX(100%) !important;
+}
+
+.tab-content {
+  animation: fadeIn 0.3s ease-in-out;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #f1f1f1;
+  border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--brand);
+  border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--brand-dark);
+}
+
+@media (max-width: 768px) {
+  .container {
+    padding-left: 1rem;
+    padding-right: 1rem;
+  }
+  
+  aside {
+    width: 100%;
+    margin-bottom: 1.5rem;
+  }
+  
+  .grid-cols-1.lg\:grid-cols-3 {
+    grid-template-columns: 1fr;
+  }
+}
+
+.shadow-soft {
+  box-shadow: 0 20px 40px -15px rgba(0, 0, 0, 0.05);
+}
+
+.bg-gradient-brand {
+  background: linear-gradient(135deg, var(--brand), var(--brand-dark));
+}
+
+.text-gradient-brand {
+  background: linear-gradient(135deg, var(--brand), var(--brand-dark));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.backdrop-blur-sm {
+  backdrop-filter: blur(4px);
+}
+
+.btn-brand {
+  background-color: var(--brand);
+  color: white;
+  transition: all 0.3s ease;
+}
+
+.btn-brand:hover {
+  background-color: var(--brand-dark);
+  transform: translateY(-2px);
+  box-shadow: 0 10px 20px rgba(217, 119, 6, 0.3);
+}
+
+.card-hover {
+  transition: all 0.3s ease;
+}
+
+.card-hover:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 25px 50px -15px rgba(0, 0, 0, 0.1);
+}
